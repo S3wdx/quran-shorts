@@ -85,21 +85,21 @@ def build(state, rng, workdir, local_bg=None):
            "seconds": round(total, 1)}
 
     if local_bg:
-        bg, scene = Path(local_bg), {"id": 0, "page": "local file", "author": ""}
+        bg, scene = Path(local_bg), {"id": 0, "page": "local file", "author": "", "source": "local"}
         job["scene"] = "local"
     else:
         recent_ids = {h.get("pexels_id") for h in state["history"][-200:]}
         recent_scenes = [h.get("scene") for h in state["history"][-3:]]
         scene = None
         for q in rng.sample([s for s in scenes if s not in recent_scenes], k=min(6, len(scenes))):
-            scene = c.pexels_pick(q, total + 2, recent_ids, rng)
+            scene = c.stock_pick(q, total + 2, recent_ids, rng)
             if scene:
                 job["scene"] = q
                 break
         if not scene:
-            raise RuntimeError("Pexels returned no usable portrait video")
+            raise RuntimeError("The stock video site returned no usable video for 6 different scenes")
         bg = c.download(scene["url"], workdir / "background.mp4")
-    job["pexels_id"], job["pexels_page"] = scene["id"], scene["page"]
+    job["pexels_id"], job["pexels_page"], job["source"] = scene["id"], scene["page"], scene["source"]
 
     out, preview = workdir / f"quran_{job['id']}.mp4", workdir / f"preview_{job['id']}.mp4"
     extra = render.render(job, segments, times, workdir / "audio.wav", total, bg, out, preview, workdir, rng)
@@ -150,7 +150,7 @@ def run(force=False, local_bg=None, send=True, seed=None):
     job["made_at"] = now()
     job["status"] = "pending"
     caption_note = (f"🕌 New video ready for approval\n\n{job['title_en']} {job['ref']}: {job['theme']}\n"
-                    f"🎙 {job['reciter']} · {job['seconds']:.0f}s\n🌲 {job['scene']} (Pexels) · look: {job['look']}")
+                    f"🎙 {job['reciter']} · {job['seconds']:.0f}s\n🌲 {job['scene']} ({job['source']}) · look: {job['look']}")
     with open(preview, "rb") as f:
         msg = c.tg("sendVideo", files={"video": f}, chat_id=c.env("TELEGRAM_CHAT_ID"), caption=caption_note,
                    supports_streaming=True, width=720, height=1280, reply_markup=keyboard(job["id"]))

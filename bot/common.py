@@ -106,7 +106,50 @@ def strip_basmala(text):
     return text
 
 
-# ---------- Pexels ----------
+# ---------- stock footage (Pixabay or Pexels) ----------
+PEOPLE_TAGS = {"people", "person", "man", "men", "woman", "women", "girl", "boy", "child", "children", "kid",
+               "human", "lady", "guy", "couple", "family", "model", "portrait", "face", "hands", "hand", "selfie",
+               "crowd", "tourist", "hiker", "dance", "dancing", "fashion", "bikini", "music", "party", "cross",
+               "church", "christmas", "statue", "dog", "cat"}
+
+
+def stock_pick(query, min_seconds, avoid_ids, rng):
+    """Use Pixabay when its key is set, otherwise Pexels."""
+    if os.environ.get("PIXABAY_API_KEY", "").strip():
+        return pixabay_pick(query, min_seconds, avoid_ids, rng)
+    if os.environ.get("PEXELS_API_KEY", "").strip():
+        return pexels_pick(query, min_seconds, avoid_ids, rng)
+    raise SystemExit("Missing setting PIXABAY_API_KEY: add it under Settings > Secrets and variables > Actions.")
+
+
+def pixabay_pick(query, min_seconds, avoid_ids, rng):
+    r = get("https://pixabay.com/api/videos/",
+            params={"key": env("PIXABAY_API_KEY"), "q": query, "video_type": "film", "safesearch": "true",
+                    "per_page": 100, "order": "popular"})
+    if r.status_code != 200:
+        raise RuntimeError(f"Pixabay search failed ({r.status_code}): {r.text[:200]}")
+    good = []
+    for h in r.json().get("hits", []):
+        tags = {t.strip().lower() for t in h.get("tags", "").split(",")}
+        if f"pb-{h['id']}" in avoid_ids or tags & PEOPLE_TAGS:
+            continue
+        sizes = [v for v in h.get("videos", {}).values() if v.get("url") and v.get("width")]
+        if not sizes:
+            continue
+        # vertical crop of a landscape clip needs a big source to stay sharp
+        best = max(sizes, key=lambda v: v["width"] * v["height"])
+        if min(best["width"], best["height"]) < 1080:
+            continue
+        good.append((h, best))
+    long_enough = [g for g in good if g[0]["duration"] >= min_seconds]
+    pool = long_enough or [g for g in good if g[0]["duration"] >= 8]
+    if not pool:
+        return None
+    h, v = rng.choice(pool)
+    return {"id": f"pb-{h['id']}", "url": v["url"], "page": h["pageURL"], "duration": h["duration"],
+            "author": h.get("user", ""), "source": "Pixabay"}
+
+
 def pexels_pick(query, min_seconds, avoid_ids, rng):
     key = env("PEXELS_API_KEY")
     r = get("https://api.pexels.com/videos/search",
@@ -114,7 +157,7 @@ def pexels_pick(query, min_seconds, avoid_ids, rng):
             headers={"Authorization": key})
     if r.status_code != 200:
         raise RuntimeError(f"Pexels search failed ({r.status_code}): {r.text[:200]}")
-    vids = [v for v in r.json().get("videos", []) if v["id"] not in avoid_ids and v["height"] > v["width"]]
+    vids = [v for v in r.json().get("videos", []) if f"px-{v['id']}" not in avoid_ids and v["height"] > v["width"]]
     long_enough = [v for v in vids if v["duration"] >= min_seconds]
     pool = long_enough or [v for v in vids if v["duration"] >= 8]
     if not pool:
@@ -125,8 +168,8 @@ def pexels_pick(query, min_seconds, avoid_ids, rng):
         files = [f for f in v["video_files"] if f.get("file_type") == "video/mp4"]
     # closest to 1920 tall, without going huge
     f = min(files, key=lambda f: abs((f.get("height") or 0) - 1920))
-    return {"id": v["id"], "url": f["link"], "page": v["url"], "duration": v["duration"],
-            "author": v.get("user", {}).get("name", "")}
+    return {"id": f"px-{v['id']}", "url": f["link"], "page": v["url"], "duration": v["duration"],
+            "author": v.get("user", {}).get("name", ""), "source": "Pexels"}
 
 
 # ---------- Telegram ----------

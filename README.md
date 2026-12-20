@@ -6,7 +6,7 @@ Nothing is posted until you tap **✅ Post it**. Then it goes to Instagram and T
 Each video is different:
 - **Passage:** one of 75 meaningful passages in `data/passages.json`. None repeats until all have been used.
 - **Reciter:** one of 20 famous reciters in `data/reciters.json`, never the same as the last 3 videos.
-- **Background:** real stock footage from Pexels (forests, rain, mountains, sea, desert, stars…) in `data/scenes.json`, never the same clip twice.
+- **Background:** real stock footage from Pixabay (forests, rain, mountains, sea, desert, stars…) in `data/scenes.json`, never the same clip twice.
 - **Look:** a random colour grade, slow camera drift and accent colour.
 
 The recitation is always a real recording (everyayah.com), and the text is the Uthmani script with the
@@ -18,10 +18,12 @@ Everything runs for free on GitHub Actions, so your computer can stay off.
 
 ## One-time setup (about 20 minutes)
 
-### 1. Pexels key (free)
-1. Make an account at https://www.pexels.com/join
-2. Open https://www.pexels.com/api and click **Your API Key**.
-3. Fill in the short form (project: "Quran Shorts", use: "nature backgrounds for Quran videos"). The key appears at once.
+### 1. Pixabay key (free)
+1. Make a free account at https://pixabay.com/accounts/register/
+2. While logged in, open https://pixabay.com/api/docs/
+3. Scroll to **Parameters**. On the `key (required)` line, your key is shown in green ("Your API key: ..."). Copy it.
+
+(Pexels also works if you already have a Pexels key: add it as `PEXELS_API_KEY` instead. New Pexels keys are paused for now.)
 
 ### 2. Zernio key (free for 2 accounts)
 1. Log in at https://zernio.com
@@ -42,7 +44,7 @@ In this repository: **Settings → Secrets and variables → Actions → New rep
 
 | Name | Value |
 |---|---|
-| `PEXELS_API_KEY` | your Pexels key |
+| `PIXABAY_API_KEY` | your Pixabay key |
 | `ZERNIO_API_KEY` | your Zernio key (`sk_...`) |
 | `TELEGRAM_BOT_TOKEN` | the token from BotFather |
 | `TELEGRAM_CHAT_ID` | your chat id number |
@@ -70,7 +72,7 @@ In this repository: **Settings → Secrets and variables → Actions → New rep
 | Posting time | `.github/workflows/make-video.yml`, the `cron` line (time is UTC; UAE = UTC+4) |
 | Passages | `data/passages.json` (`s` = surah, `from`/`to` = verses) |
 | Reciters | `data/reciters.json` (folder names from https://everyayah.com/recitations_ayat.html) |
-| Background scenes | `data/scenes.json` (Pexels search words) |
+| Background scenes | `data/scenes.json` (search words) |
 | Only Instagram, or only TikTok | Settings → Secrets and variables → Actions → **Variables** → add `POST_PLATFORMS` = `instagram` |
 | Maximum length (seconds) | same place, variable `MAX_SECONDS` (default 100) |
 
@@ -80,7 +82,8 @@ In this repository: **Settings → Secrets and variables → Actions → New rep
   one video a day uses about 1,600, so it stays free. Want faster replies? Make the repository public
   (unlimited minutes, and your keys stay hidden) and change the check to every 10 minutes in
   `.github/workflows/check-approval.yml`. Check usage under GitHub → Settings → Billing.
-- Pexels has no "no people" filter. Watch for clips with people before tapping ✅, and tap 🔄 if you want another.
+- Clips tagged with people, animals or religious symbols of other faiths are skipped, but tags aren't
+  perfect: look before tapping ✅, and tap 🔄 if you want another.
 - TikTok must allow posting from Zernio. If the TikTok post fails with a privacy error, add a variable
   `TIKTOK_PRIVACY` = `SELF_ONLY` to test privately first.
 - `state/state.json` is the bot's memory (what's waiting, what was used). The bot updates it by itself.
