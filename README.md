@@ -1,1 +1,88 @@
-# quran-shorts
+# Quran Shorts bot
+
+Every day this makes a vertical Quran recitation video and sends it to you on Telegram.
+Nothing is posted until you tap **✅ Post it**. Then it goes to Instagram and TikTok through Zernio.
+
+Each video is different:
+- **Passage:** one of 75 meaningful passages in `data/passages.json`. None repeats until all have been used.
+- **Reciter:** one of 20 famous reciters in `data/reciters.json`, never the same as the last 3 videos.
+- **Background:** real stock footage from Pexels (forests, rain, mountains, sea, desert, stars…) in `data/scenes.json`, never the same clip twice.
+- **Look:** a random colour grade, slow camera drift and accent colour.
+
+The recitation is always a real recording (everyayah.com), and the text is the Uthmani script with the
+Sahih International translation (alquran.cloud). Nothing about the Quran is written or voiced by AI.
+
+Everything runs for free on GitHub Actions, so your computer can stay off.
+
+---
+
+## One-time setup (about 20 minutes)
+
+### 1. Pexels key (free)
+1. Make an account at https://www.pexels.com/join
+2. Open https://www.pexels.com/api and click **Your API Key**.
+3. Fill in the short form (project: "Quran Shorts", use: "nature backgrounds for Quran videos"). The key appears at once.
+
+### 2. Zernio key (free for 2 accounts)
+1. Log in at https://zernio.com
+2. Connect **Instagram** and **TikTok** (Instagram must be a Professional account: Instagram → Settings →
+   Account type and tools → Switch to professional account).
+3. Open https://zernio.com/dashboard/api-keys → **Create API key**. Copy it right away (it starts with `sk_`);
+   Zernio shows it only once.
+
+### 3. A Telegram bot for this project
+Use a **new** bot. Your n8n bot is already connected to n8n and can't be shared.
+1. In Telegram, open **@BotFather** → send `/newbot` → choose a name, e.g. "Quran Shorts Approvals".
+2. BotFather gives you a **token** like `123456789:AA...`. Copy it.
+3. Open your new bot and press **Start**. This is needed, or the bot can't message you.
+4. Your **chat id** is the number of your Telegram account. Find it by messaging **@userinfobot**.
+
+### 4. Put the keys into GitHub
+In this repository: **Settings → Secrets and variables → Actions → New repository secret**. Add these 4:
+
+| Name | Value |
+|---|---|
+| `PEXELS_API_KEY` | your Pexels key |
+| `ZERNIO_API_KEY` | your Zernio key (`sk_...`) |
+| `TELEGRAM_BOT_TOKEN` | the token from BotFather |
+| `TELEGRAM_CHAT_ID` | your chat id number |
+
+### 5. Turn it on and test
+1. Open the **Actions** tab. If GitHub asks, click **I understand my workflows, go ahead and enable them**.
+2. Click **Make video** → **Run workflow** → **Run workflow**.
+3. After about 3 to 5 minutes, the video arrives on Telegram with the buttons.
+
+---
+
+## Daily use
+
+- A new video arrives every day at **20:05 UAE time**.
+- Tap **✅ Post it** to publish to Instagram and TikTok, **🔄 Make another** for a different one, or **❌ Skip**.
+- Buttons are checked every 30 minutes, so the post goes out within about 30 to 40 minutes of your tap.
+  You'll get a message with the links when it's live.
+- Send `/new` to the bot to make an extra video any time, or `/status` to see what is waiting.
+- If you haven't answered, the next day's run reminds you instead of making another video.
+
+## Changing things
+
+| What | Where |
+|---|---|
+| Posting time | `.github/workflows/make-video.yml`, the `cron` line (time is UTC; UAE = UTC+4) |
+| Passages | `data/passages.json` (`s` = surah, `from`/`to` = verses) |
+| Reciters | `data/reciters.json` (folder names from https://everyayah.com/recitations_ayat.html) |
+| Background scenes | `data/scenes.json` (Pexels search words) |
+| Only Instagram, or only TikTok | Settings → Secrets and variables → Actions → **Variables** → add `POST_PLATFORMS` = `instagram` |
+| Maximum length (seconds) | same place, variable `MAX_SECONDS` (default 100) |
+
+## Good to know
+
+- A private repository gets 2,000 free GitHub Actions minutes a month. Checking taps every 30 minutes plus
+  one video a day uses about 1,600, so it stays free. Want faster replies? Make the repository public
+  (unlimited minutes, and your keys stay hidden) and change the check to every 10 minutes in
+  `.github/workflows/check-approval.yml`. Check usage under GitHub → Settings → Billing.
+- Pexels has no "no people" filter. Watch for clips with people before tapping ✅, and tap 🔄 if you want another.
+- TikTok must allow posting from Zernio. If the TikTok post fails with a privacy error, add a variable
+  `TIKTOK_PRIVACY` = `SELF_ONLY` to test privately first.
+- `state/state.json` is the bot's memory (what's waiting, what was used). The bot updates it by itself.
+
+Fonts: Amiri and Amiri Quran by Khaled Hosny, SIL Open Font License.

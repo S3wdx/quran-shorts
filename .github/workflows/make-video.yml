@@ -1,0 +1,47 @@
+name: Make video
+
+on:
+  schedule:
+    # 16:05 UTC = 20:05 UAE time. Change the time here (cron is always in UTC).
+    - cron: "5 16 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Make a new one even if a video is waiting for approval"
+        type: boolean
+        default: true
+
+concurrency:
+  group: quran-bot
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libfribidi0 libharfbuzz0b > /dev/null
+          pip install -q -r requirements.txt
+      - name: Make the video and send it to Telegram
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          POST_PLATFORMS: ${{ vars.POST_PLATFORMS || 'instagram,tiktok' }}
+          MAX_SECONDS: ${{ vars.MAX_SECONDS || '100' }}
+        run: python bot/make_video.py ${{ (github.event_name == 'workflow_dispatch' && inputs.force) && '--force' || '' }}
+      - name: Save state
+        if: always()
+        run: bash .github/save-state.sh

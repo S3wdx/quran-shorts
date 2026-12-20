@@ -1,0 +1,181 @@
+"""Pick a passage, reciter and scene, render the video, upload it to Zernio and ask for approval on Telegram.
+
+Run: python bot/make_video.py [--force] [--local-background FILE] [--no-send]
+"""
+import argparse
+import datetime as dt
+import random
+import shutil
+import subprocess
+import sys
+import traceback
+import uuid
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import common as c  # noqa: E402
+import render  # noqa: E402
+
+BASMALA_AR = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
+BASMALA_EN = "In the name of Allah, the Entirely Merciful, the Especially Merciful."
+
+
+def now():
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+
+
+def pick_passage(state, passages, rng):
+    used = {h["passage"] for h in state["history"][-len(passages) + 1:]} if len(passages) > 1 else set()
+    fresh = [p for p in passages if f"{p['s']}:{p['from']}-{p['to']}" not in used]
+    return rng.choice(fresh or passages)
+
+
+def reciter_order(state, reciters, rng):
+    recent = [h["reciter"] for h in state["history"][-3:]]
+    order = rng.sample(reciters, len(reciters))
+    return [r for r in order if r["name"] not in recent] + [r for r in order if r["name"] in recent]
+
+
+def caption_for(job, segments):
+    lines = [f"{job['title_en']} ({job['title_ar']}) · {job['ref']}", "", job["theme"], ""]
+    body = "\n".join(f"﴿{s['n']}﴾ {s['en']}" if s["n"] else s["en"] for s in segments)
+    lines += [body[:1400], "", f"Recited by {job['reciter']}", ""]
+    tags = ["#Quran", "#القرآن_الكريم", "#Islam", "#QuranRecitation", "#تلاوة", "#Allah", "#Muslim",
+            f"#{job['reciter_tag']}", "#" + "".join(ch for ch in job["title_en"] if ch.isalnum())]
+    lines.append(" ".join(tags))
+    return "\n".join(lines)
+
+
+def build(state, rng, workdir, local_bg=None):
+    passages, reciters, scenes = c.load_json("passages.json"), c.load_json("reciters.json"), c.load_json("scenes.json")
+    for attempt in range(6):
+        p = pick_passage(state, passages, rng)
+        ref = f"{p['s']}:{p['from']}" + (f"-{p['to']}" if p["to"] != p["from"] else "")
+        info, verses = c.fetch_verses(p["s"], p["from"], p["to"])
+        segments, ayah_ids = [], []
+        if p["from"] == 1 and p["s"] not in (1, 9):
+            segments.append({"n": 0, "ar": BASMALA_AR, "en": BASMALA_EN})
+            ayah_ids.append("001001")
+            verses[0]["ar"] = c.strip_basmala(verses[0]["ar"])
+        for v in verses:
+            segments.append(v)
+            ayah_ids.append(f"{p['s']:03d}{v['n']:03d}")
+        for rec in reciter_order(state, reciters, rng)[:4]:
+            d = workdir / rec["folder"].replace("/", "_")
+            d.mkdir(parents=True, exist_ok=True)
+            try:
+                mp3s = [c.download(f"https://everyayah.com/data/{rec['folder']}/{a}.mp3", d / f"{a}.mp3") for a in ayah_ids]
+            except Exception as e:
+                print(f"skip reciter {rec['name']}: {e}")
+                continue
+            times, total = render.build_audio(mp3s, workdir / "audio.wav")
+            if total <= c.MAX_SECONDS:
+                break
+            print(f"{ref} by {rec['name']} is {total:.0f}s, over {c.MAX_SECONDS:.0f}s; trying another reciter")
+        else:
+            state["history"].append({"passage": f"{p['s']}:{p['from']}-{p['to']}", "reciter": "", "status": "too_long", "at": now()})
+            continue
+        break
+    else:
+        raise RuntimeError("could not find a passage and reciter under the length limit")
+
+    job = {"id": uuid.uuid4().hex[:10], "passage": f"{p['s']}:{p['from']}-{p['to']}", "ref": ref,
+           "theme": p["theme"], "title_ar": info["ar"], "title_en": f"Surah {info['en']}",
+           "subtitle": f"Surah {info['en']} · {ref}", "reciter": rec["name"], "reciter_tag": rec["tag"],
+           "seconds": round(total, 1)}
+
+    if local_bg:
+        bg, scene = Path(local_bg), {"id": 0, "page": "local file", "author": ""}
+        job["scene"] = "local"
+    else:
+        recent_ids = {h.get("pexels_id") for h in state["history"][-200:]}
+        recent_scenes = [h.get("scene") for h in state["history"][-3:]]
+        scene = None
+        for q in rng.sample([s for s in scenes if s not in recent_scenes], k=min(6, len(scenes))):
+            scene = c.pexels_pick(q, total + 2, recent_ids, rng)
+            if scene:
+                job["scene"] = q
+                break
+        if not scene:
+            raise RuntimeError("Pexels returned no usable portrait video")
+        bg = c.download(scene["url"], workdir / "background.mp4")
+    job["pexels_id"], job["pexels_page"] = scene["id"], scene["page"]
+
+    out, preview = workdir / f"quran_{job['id']}.mp4", workdir / f"preview_{job['id']}.mp4"
+    extra = render.render(job, segments, times, workdir / "audio.wav", total, bg, out, preview, workdir, rng)
+    job.update(extra)
+    job["caption"] = caption_for(job, segments)
+    return job, out, preview
+
+
+def keyboard(job_id):
+    return {"inline_keyboard": [[{"text": "✅ Post it", "callback_data": f"post:{job_id}"}],
+                                [{"text": "🔄 Make another", "callback_data": f"new:{job_id}"},
+                                 {"text": "❌ Skip", "callback_data": f"skip:{job_id}"}]]}
+
+
+def ensure_tools():
+    """The approval check skips installing ffmpeg; install it only when a video must be made."""
+    if shutil.which("ffmpeg"):
+        return
+    subprocess.run("sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libfribidi0 libharfbuzz0b",
+                   shell=True, check=True)
+
+
+def run(force=False, local_bg=None, send=True, seed=None):
+    state = c.load_state()
+    pending = state["pending"]
+    if pending and not force:
+        made = dt.datetime.fromisoformat(pending["made_at"])
+        if dt.datetime.now(dt.timezone.utc) - made < dt.timedelta(hours=20):
+            c.tg_safe(f"⏳ Still waiting for your answer on {pending['title_en']} {pending['ref']}. "
+                      "Tap a button on that video (or send /new for a fresh one).")
+            return None
+    if pending:
+        pending["status"] = "replaced" if force else "expired"
+        state["history"].append(pending)
+        state["pending"] = None
+
+    ensure_tools()
+    rng = random.Random(seed)
+    work = c.WORK / dt.datetime.now().strftime("%Y%m%d-%H%M%S")
+    work.mkdir(parents=True, exist_ok=True)
+    job, out, preview = build(state, rng, work, local_bg)
+    print("rendered", out, job["seconds"], "s")
+    if not send:
+        shutil.copy(out, c.ROOT / out.name)
+        print("saved", c.ROOT / out.name)
+        return job
+    job["video_url"] = c.zernio_upload(out)
+    job["made_at"] = now()
+    job["status"] = "pending"
+    caption_note = (f"🕌 New video ready for approval\n\n{job['title_en']} {job['ref']}: {job['theme']}\n"
+                    f"🎙 {job['reciter']} · {job['seconds']:.0f}s\n🌲 {job['scene']} (Pexels) · look: {job['look']}")
+    with open(preview, "rb") as f:
+        msg = c.tg("sendVideo", files={"video": f}, chat_id=c.env("TELEGRAM_CHAT_ID"), caption=caption_note,
+                   supports_streaming=True, width=720, height=1280, reply_markup=keyboard(job["id"]))
+    c.tg_text("Caption that will be posted:\n\n" + job["caption"])
+    job["tg_message_id"] = msg["message_id"]
+    state["pending"] = job
+    c.save_state(state)
+    return job
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--force", action="store_true", help="make a new video even if one is waiting")
+    ap.add_argument("--local-background", help="use this video file instead of Pexels (for testing)")
+    ap.add_argument("--no-send", action="store_true", help="only render; do not upload or message")
+    ap.add_argument("--seed", type=int)
+    a = ap.parse_args()
+    try:
+        run(force=a.force, local_bg=a.local_background, send=not a.no_send, seed=a.seed)
+    except Exception as e:
+        traceback.print_exc()
+        if not a.no_send:
+            c.tg_safe(f"⚠️ Making today's video failed:\n{e}")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
