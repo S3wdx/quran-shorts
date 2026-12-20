@@ -60,7 +60,7 @@ In this repository: **Settings → Secrets and variables → Actions → New rep
 
 - A new video arrives every day at **20:05 UAE time**.
 - Tap **✅ Post it** to publish to Instagram and TikTok, **🔄 Make another** for a different one, or **❌ Skip**.
-- Buttons are checked every 30 minutes, so the post goes out within about 30 to 40 minutes of your tap.
+- Buttons are checked every 10 minutes, so the post goes out within about 10 to 20 minutes of your tap.
   You'll get a message with the links when it's live.
 - Send `/new` to the bot to make an extra video any time, or `/status` to see what is waiting.
 - If you haven't answered, the next day's run reminds you instead of making another video.
@@ -78,10 +78,9 @@ In this repository: **Settings → Secrets and variables → Actions → New rep
 
 ## Good to know
 
-- A private repository gets 2,000 free GitHub Actions minutes a month. Checking taps every 30 minutes plus
-  one video a day uses about 1,600, so it stays free. Want faster replies? Make the repository public
-  (unlimited minutes, and your keys stay hidden) and change the check to every 10 minutes in
-  `.github/workflows/check-approval.yml`. Check usage under GitHub → Settings → Billing.
+- The repository is public, so GitHub Actions minutes are free and unlimited. Your keys stay hidden: secrets
+  are never shown, even in a public repository. If you make it private again, change the check in
+  `.github/workflows/check-approval.yml` to every 30 minutes (`*/30 * * * *`) to stay within the 2,000 free minutes.
 - Clips tagged with people, animals or religious symbols of other faiths are skipped, but tags aren't
   perfect: look before tapping ✅, and tap 🔄 if you want another.
 - TikTok must allow posting from Zernio. If the TikTok post fails with a privacy error, add a variable

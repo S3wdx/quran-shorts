@@ -2,9 +2,9 @@ name: Check approval
 
 on:
   schedule:
-    # every 30 minutes: fits the 2,000 free minutes a month of a private repository.
-    # If you make the repository public (unlimited minutes), you can change this to "*/10 * * * *".
-    - cron: "*/30 * * * *"
+    # every 10 minutes (free and unlimited because the repository is public).
+    # If you ever make the repository private again, change this to "*/30 * * * *" to stay within 2,000 free minutes.
+    - cron: "*/10 * * * *"
   workflow_dispatch:
 
 concurrency:
