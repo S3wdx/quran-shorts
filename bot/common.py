@@ -1,4 +1,5 @@
 """Shared helpers: settings, saved state, Telegram, Zernio, Pexels and the Quran sources."""
+import hashlib
 import json
 import os
 import time
@@ -181,6 +182,28 @@ def tg(method, files=None, **params):
     j = r.json()
     if not j.get("ok"):
         raise RuntimeError(f"Telegram {method} failed: {j.get('description')}")
+    return j["result"]
+
+
+def listener_url():
+    """The Cloudflare listener's address, from LISTENER_URL or data/listener.json (empty when not set up)."""
+    url = os.environ.get("LISTENER_URL", "").strip()
+    if not url and (DATA / "listener.json").exists():
+        url = json.loads((DATA / "listener.json").read_text()).get("url", "")
+    return url.rstrip("/")
+
+
+def shared_key(kind):
+    """Keys shared with the listener, derived from the bot token that both sides hold."""
+    return hashlib.sha256(f"quran-shorts:{kind}:{env('TELEGRAM_BOT_TOKEN')}".encode()).hexdigest()
+
+
+def listener_updates(after):
+    r = requests.get(f"{listener_url()}/updates", params={"after": after},
+                     headers={"x-queue-key": shared_key("queue"), **UA}, timeout=60)
+    j = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
+    if r.status_code != 200 or not j.get("ok"):
+        raise RuntimeError(f"Listener /updates failed ({r.status_code}): {r.text[:200]}")
     return j["result"]
 
 

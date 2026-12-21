@@ -6,6 +6,11 @@ on:
     # If you ever make the repository private again, change this to "*/30 * * * *" to stay within 2,000 free minutes.
     - cron: "*/10 * * * *"
   workflow_dispatch:
+    inputs:
+      wait:
+        description: "Started by a tap (the listener sets this)"
+        required: false
+        default: "false"
 
 concurrency:
   group: quran-bot
@@ -35,6 +40,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           POST_PLATFORMS: ${{ vars.POST_PLATFORMS || 'instagram,tiktok' }}
           MAX_SECONDS: ${{ vars.MAX_SECONDS || '100' }}
+          WAIT_FOR_TAP: ${{ inputs.wait || 'false' }}
         run: python bot/check_approval.py
       - name: Save state
         if: always()

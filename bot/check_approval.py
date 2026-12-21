@@ -2,7 +2,9 @@
 
 Also answers two text commands from you: /new (make a video now) and /status.
 """
+import os
 import sys
+import time
 import traceback
 from pathlib import Path
 
@@ -19,10 +21,22 @@ def close_buttons(job, note):
         print("could not update buttons:", e)
 
 
+def restore_buttons(job):
+    try:
+        c.tg("editMessageReplyMarkup", chat_id=c.env("TELEGRAM_CHAT_ID"), message_id=job["tg_message_id"],
+             reply_markup=make_video.keyboard(job["id"]))
+    except Exception as e:
+        print("could not restore buttons:", e)
+
+
 def publish(state, job):
     close_buttons(job, "⏳ Posting…")
     c.tg_text(f"⏳ Posting {job['title_en']} {job['ref']} to {', '.join(c.PLATFORMS)}…")
-    post, accounts = c.zernio_post(job["video_url"], job["caption"], key=f"quran-{job['id']}")
+    try:
+        post, accounts = c.zernio_post(job["video_url"], job["caption"], key=f"quran-{job['id']}")
+    except Exception:
+        restore_buttons(job)  # so you can tap ✅ again
+        raise
     job["zernio_post_id"] = post["id"]
     job["status"] = "posting"
     state["pending"] = None
@@ -44,7 +58,7 @@ def publish(state, job):
     c.tg_text(head + "\n" + "\n".join(lines))
 
 
-def handle(state, data, from_chat):
+def handle(state, data, from_chat, acked=False):
     if str(from_chat) != c.env("TELEGRAM_CHAT_ID"):
         return
     action, _, job_id = data.partition(":")
@@ -62,47 +76,58 @@ def handle(state, data, from_chat):
         c.tg_text("Skipped. Send /new any time for another video; otherwise the next one comes on schedule.")
     elif action == "new":
         close_buttons(job, "🔄 Replaced")
-        c.tg_text("🔄 Making another video, it takes a few minutes…")
+        if not acked:
+            c.tg_text("🔄 Making another video, it takes a few minutes…")
         c.save_state(state)
         make_video.run(force=True)
         state.update(c.load_state())
 
 
-def main():
-    state = c.load_state()
+def get_updates(offset):
+    """Taps and messages after `offset`: from the Cloudflare listener when it is set up, else from Telegram."""
+    if c.listener_url():
+        # a run started by a tap waits a little: the saved tap can take a few seconds to be visible
+        tries = 6 if os.environ.get("WAIT_FOR_TAP") == "true" else 1
+        for i in range(tries):
+            updates = c.listener_updates(offset)
+            if updates or i == tries - 1:
+                print(f"listener returned {len(updates)} new update(s) after id {offset}")
+                return updates
+            time.sleep(10)
     try:
-        updates = c.tg("getUpdates", offset=state["tg_offset"] + 1, timeout=0,
-                       allowed_updates=["callback_query", "message"])
+        updates = c.tg("getUpdates", offset=offset + 1, timeout=0, allowed_updates=["callback_query", "message"])
     except RuntimeError as e:
         if "webhook" in str(e).lower() or "conflict" in str(e).lower():
-            raise SystemExit("This Telegram bot is connected to something else (a webhook, e.g. n8n). "
-                             "Create a separate bot with @BotFather for this project.")
+            raise SystemExit("This Telegram bot is connected to a webhook, but no listener is set in "
+                             "data/listener.json. Run the 'Connect listener' workflow, or create a new bot.")
         raise
-    print(f"Telegram returned {len(updates)} new update(s) after id {state['tg_offset']}")
-    if not updates:
-        try:
-            info = c.tg("getWebhookInfo")
-            print("webhook:", info.get("url") or "none", "| waiting updates:", info.get("pending_update_count"))
-        except Exception as e:
-            print("could not read webhook info:", e)
+    print(f"Telegram returned {len(updates)} new update(s) after id {offset}")
+    return updates
+
+
+def main():
+    state = c.load_state()
+    updates = get_updates(state["tg_offset"])
     try:
         for u in updates:
             state["tg_offset"] = u["update_id"]
             c.save_state(state)  # each tap is handled at most once
             if "callback_query" in u:
                 q = u["callback_query"]
-                try:
-                    c.tg("answerCallbackQuery", callback_query_id=q["id"], text="Got it")
-                except Exception:
-                    pass  # taps older than a few minutes can no longer be answered
-                handle(state, q.get("data", ""), q["message"]["chat"]["id"])
+                if not u.get("_acked"):  # the listener already answered it
+                    try:
+                        c.tg("answerCallbackQuery", callback_query_id=q["id"], text="Got it")
+                    except Exception:
+                        pass  # taps older than a few minutes can no longer be answered
+                handle(state, q.get("data", ""), q["message"]["chat"]["id"], acked=bool(u.get("_acked")))
             elif "message" in u:
                 m = u["message"]
                 if str(m["chat"]["id"]) != c.env("TELEGRAM_CHAT_ID"):
                     continue
                 text = (m.get("text") or "").strip().lower()
                 if text.startswith("/new"):
-                    c.tg_text("🔄 Making a new video, it takes a few minutes…")
+                    if not u.get("_acked"):
+                        c.tg_text("🔄 Making a new video, it takes a few minutes…")
                     make_video.run(force=True)
                     state.update(c.load_state())
                 elif text.startswith("/status"):

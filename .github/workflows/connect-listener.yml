@@ -1,0 +1,29 @@
+name: Connect listener
+
+on:
+  workflow_dispatch:
+    inputs:
+      disconnect:
+        description: "Disconnect (go back to the 10-minute check only)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: quran-bot
+  cancel-in-progress: false
+
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Point Telegram at the listener
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python bot/connect_listener.py ${{ inputs.disconnect && '--disconnect' || '' }}
