@@ -1,27 +1,5 @@
 {
- "pending": {
-  "id": "ae554eb646",
-  "passage": "6:162-163",
-  "ref": "6:162-163",
-  "theme": "My prayer and my life are for Allah",
-  "title_ar": "سُورَةُ الأَنۡعَامِ",
-  "title_en": "Surah Al-An'aam",
-  "subtitle": "Surah Al-An'aam · 6:162-163",
-  "reciter": "Abu Bakr Al-Shatri",
-  "reciter_tag": "AlShatri",
-  "reciter_ar": "أبو بكر الشاطري",
-  "seconds": 20.7,
-  "scene": "sea sunset",
-  "pexels_id": "pb-197440",
-  "pexels_page": "https://pixabay.com/videos/id-197440/",
-  "source": "Pixabay",
-  "look": "golden",
-  "caption": "قُلْ إِنَّ صَلَاتِى وَنُسُكِى وَمَحْيَاىَ وَمَمَاتِى لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ ﴿١٦٢﴾ لَا شَرِيكَ لَهُۥ ۖ وَبِذَٰلِكَ أُمِرْتُ وَأَنَا۠ أَوَّلُ ٱلْمُسْلِمِينَ ﴿١٦٣﴾\n\n[سُورَةُ الأَنۡعَامِ - الآيات ١٦٢-١٦٣]\n\n🎙 بصوت القارئ أبو بكر الشاطري\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_الأنعام #أبو_بكر_الشاطري #Quran",
-  "video_url": "https://media.zernio.com/temp/1797845608331_66922ad4f2f0c464_quran_ae554eb646.mp4",
-  "made_at": "2026-12-21T09:33:31+00:00",
-  "status": "pending",
-  "tg_message_id": 9
- },
+ "pending": null,
  "history": [
   {
    "id": "6b292c5ab3",
@@ -45,8 +23,32 @@
    "status": "posted",
    "tg_message_id": 2,
    "zernio_post_id": "6b284d935303f84cfd952c1e"
+  },
+  {
+   "id": "ae554eb646",
+   "passage": "6:162-163",
+   "ref": "6:162-163",
+   "theme": "My prayer and my life are for Allah",
+   "title_ar": "سُورَةُ الأَنۡعَامِ",
+   "title_en": "Surah Al-An'aam",
+   "subtitle": "Surah Al-An'aam · 6:162-163",
+   "reciter": "Abu Bakr Al-Shatri",
+   "reciter_tag": "AlShatri",
+   "reciter_ar": "أبو بكر الشاطري",
+   "seconds": 20.7,
+   "scene": "sea sunset",
+   "pexels_id": "pb-197440",
+   "pexels_page": "https://pixabay.com/videos/id-197440/",
+   "source": "Pixabay",
+   "look": "golden",
+   "caption": "قُلْ إِنَّ صَلَاتِى وَنُسُكِى وَمَحْيَاىَ وَمَمَاتِى لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ ﴿١٦٢﴾ لَا شَرِيكَ لَهُۥ ۖ وَبِذَٰلِكَ أُمِرْتُ وَأَنَا۠ أَوَّلُ ٱلْمُسْلِمِينَ ﴿١٦٣﴾\n\n[سُورَةُ الأَنۡعَامِ - الآيات ١٦٢-١٦٣]\n\n🎙 بصوت القارئ أبو بكر الشاطري\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_الأنعام #أبو_بكر_الشاطري #Quran",
+   "video_url": "https://media.zernio.com/temp/1797845608331_66922ad4f2f0c464_quran_ae554eb646.mp4",
+   "made_at": "2026-12-21T09:33:31+00:00",
+   "status": "posted",
+   "tg_message_id": 9,
+   "zernio_post_id": "6b292a179eb6d82ee484fe77"
   }
  ],
- "tg_offset": 952987122,
+ "tg_offset": 952987123,
  "last_slot": "2026-12-21T04:05:00+00:00"
 }
