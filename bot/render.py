@@ -183,7 +183,7 @@ def render(job, segments, times, audio_wav, total, bg_video, out_mp4, preview_mp
         cards.append((p, x, y, start, end))
 
     add(readability_shade(), "shade", 0, total)
-    add(static_card(job["title_ar"], job["subtitle"], job["reciter"], accent), "header", 0.3, total)
+    add(static_card(job["title_ar"], job["subtitle"], job["reciter"], accent), "header", 0, total)
     for i, (seg, (s, e)) in enumerate(zip(segments, times)):
         f, size, pages = ar_pages(seg["ar"], seg["n"])
         weights = [sum(len(l) for l in pg) for pg in pages]
@@ -208,11 +208,13 @@ def render(job, segments, times, audio_wav, total, bg_video, out_mp4, preview_mp
         idx = k + 2
         inputs += ["-loop", "1", "-framerate", str(FPS), "-t", f"{total:.2f}", "-i", str(p)]
         fin, fout = max(0.0, s - FADE), e
-        chains.append(f"[{idx}:v]format=rgba,fade=t=in:st={fin:.2f}:d={FADE}:alpha=1,"
-                      f"fade=t=out:st={fout:.2f}:d={FADE}:alpha=1[c{k}]")
+        # cards that start at 0 (shade, header) are fully shown from the very first frame
+        fade_in = "" if s == 0 else f"fade=t=in:st={fin:.2f}:d={FADE}:alpha=1,"
+        chains.append(f"[{idx}:v]format=rgba,{fade_in}fade=t=out:st={fout:.2f}:d={FADE}:alpha=1[c{k}]")
         chains.append(f"[{last}][c{k}]overlay={x}:{y}:enable='between(t,{fin:.2f},{fout + FADE:.2f})'[b{k + 1}]")
         last = f"b{k + 1}"
-    chains.append(f"[{last}]fade=t=in:st=0:d=0.8,fade=t=out:st={total - 1:.2f}:d=1[v]")
+    # no fade from black at the start: the first frame (and any cover) shows the scene and the surah name
+    chains.append(f"[{last}]fade=t=out:st={total - 1:.2f}:d=1[v]")
     script = workdir / "filter.txt"
     script.write_text(";\n".join(chains))
     cmd = ["ffmpeg", "-loglevel", "error", "-y", *inputs, "-filter_complex_script", str(script),

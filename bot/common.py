@@ -272,7 +272,7 @@ def zernio_accounts():
     return found
 
 
-def zernio_post(video_url, caption, key):
+def zernio_post(video_url, caption, key, cover_ms=None):
     accounts = zernio_accounts()
     platforms = []
     for p in PLATFORMS:
@@ -281,6 +281,10 @@ def zernio_post(video_url, caption, key):
             leg["platformOptions"] = {"privacyLevel": os.environ.get("TIKTOK_PRIVACY", "PUBLIC_TO_EVERYONE"),
                                       "allowComment": True, "allowDuet": False, "allowStitch": False,
                                       "contentPreviewConfirmed": True, "expressConsentGiven": True}
+            if cover_ms:
+                leg["platformOptions"]["videoCoverTimestampMs"] = cover_ms
+        if p == "instagram" and cover_ms:
+            leg["platformOptions"] = {"thumbOffset": cover_ms}
         platforms.append(leg)
     body = {"content": caption, "mediaItems": [{"type": "video", "url": video_url}],
             "platforms": platforms, "publishNow": True}

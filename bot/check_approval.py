@@ -33,7 +33,8 @@ def publish(state, job):
     close_buttons(job, "⏳ Posting…")
     c.tg_text(f"⏳ Posting {job['title_en']} {job['ref']} to {', '.join(c.PLATFORMS)}…")
     try:
-        post, accounts = c.zernio_post(job["video_url"], job["caption"], key=f"quran-{job['id']}")
+        post, accounts = c.zernio_post(job["video_url"], job["caption"], key=f"quran-{job['id']}",
+                                       cover_ms=job.get("cover_ms") or 2500)
     except Exception:
         restore_buttons(job)  # so you can tap ✅ again
         raise

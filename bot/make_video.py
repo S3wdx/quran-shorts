@@ -120,6 +120,11 @@ def build(state, rng, workdir, local_bg=None):
     extra = render.render(job, segments, times, workdir / "audio.wav", total, bg, out, preview, workdir, rng)
     job.update(extra)
     job["caption"] = caption_for(job, segments)
+    # cover: a moment when the first verse is fully on screen (not the start of the video);
+    # after a Bismillah, the first real verse, which says more about the video
+    first = 1 if segments[0]["n"] == 0 and len(segments) > 1 else 0
+    first_start, first_end = times[first]
+    job["cover_ms"] = int((first_start + min(1.5, (first_end - first_start) / 2)) * 1000)
     return job, out, preview
 
 
