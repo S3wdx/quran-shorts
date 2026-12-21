@@ -123,7 +123,8 @@ def stock_pick(query, min_seconds, avoid_ids, rng):
     raise SystemExit("Missing setting PIXABAY_API_KEY: add it under Settings > Secrets and variables > Actions.")
 
 
-def pixabay_pick(query, min_seconds, avoid_ids, rng):
+def pixabay_candidates(query, min_seconds, avoid_ids):
+    """Usable Pixabay clips for a search, most popular first (people-tagged, short and low-resolution ones removed)."""
     r = get("https://pixabay.com/api/videos/",
             params={"key": env("PIXABAY_API_KEY"), "q": query, "video_type": "film", "safesearch": "true",
                     "per_page": 100, "order": "popular"})
@@ -141,14 +142,17 @@ def pixabay_pick(query, min_seconds, avoid_ids, rng):
         best = max(sizes, key=lambda v: v["width"] * v["height"])
         if min(best["width"], best["height"]) < 1080:
             continue
-        good.append((h, best))
-    long_enough = [g for g in good if g[0]["duration"] >= min_seconds]
-    pool = long_enough or [g for g in good if g[0]["duration"] >= 8]
-    if not pool:
-        return None
-    h, v = rng.choice(pool)
-    return {"id": f"pb-{h['id']}", "url": v["url"], "page": h["pageURL"], "duration": h["duration"],
-            "author": h.get("user", ""), "source": "Pixabay"}
+        thumb = next((v["thumbnail"] for v in sorted(sizes, key=lambda v: v["width"]) if v.get("thumbnail")
+                      and v["width"] >= 640), "") or next((v["thumbnail"] for v in sizes if v.get("thumbnail")), "")
+        good.append({"id": f"pb-{h['id']}", "url": best["url"], "page": h["pageURL"], "duration": h["duration"],
+                     "author": h.get("user", ""), "source": "Pixabay", "tags": h.get("tags", ""), "thumb": thumb})
+    long_enough = [g for g in good if g["duration"] >= min_seconds]
+    return long_enough or [g for g in good if g["duration"] >= 8]
+
+
+def pixabay_pick(query, min_seconds, avoid_ids, rng):
+    pool = pixabay_candidates(query, min_seconds, avoid_ids)
+    return rng.choice(pool) if pool else None
 
 
 def pexels_pick(query, min_seconds, avoid_ids, rng):

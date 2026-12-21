@@ -6,7 +6,7 @@ Nothing is posted until you tap **✅ Post it**. Then it goes to Instagram and T
 Each video is different:
 - **Passage:** one of 75 meaningful passages in `data/passages.json`. None repeats until all have been used.
 - **Reciter:** one of 20 famous reciters in `data/reciters.json`, never the same as the last 3 videos.
-- **Background:** real stock footage from Pixabay (forests, rain, mountains, sea, desert, stars…) in `data/scenes.json`, never the same clip twice.
+- **Background:** real stock footage from Pixabay, chosen by the **AI Creative Director** (below), never the same clip twice.
 - **Caption:** in Arabic: the verses themselves, the surah and verse numbers, the reciter and Arabic hashtags.
 - **Look:** a random colour grade, slow camera drift and accent colour.
 
@@ -14,6 +14,23 @@ The recitation is always a real recording (everyayah.com), and the text is the U
 Sahih International translation (alquran.cloud). Nothing about the Quran is written or voiced by AI.
 
 Everything runs for free on GitHub Actions, so your computer can stay off.
+
+### The AI Creative Director (agent)
+
+An AI agent chooses the background for every video, and checks the video before you see it:
+
+1. It reads what the verses mean (the English translation).
+2. It searches Pixabay itself with its own words (e.g. "rain clouds" for verses about rain and mercy),
+   looks at the clips it found as a numbered picture, and chooses one, or searches again if none fit.
+3. After the video is made, it looks at 3 frames. If it sees a person, an animal, another religion's
+   symbol or unreadable text, it rejects the video and chooses another background (once).
+4. The Telegram message tells you why it chose the scene and what the check found.
+
+The brain is Google's Gemma 4 vision model on **Cloudflare Workers AI**, reached through your listener
+(`listener/worker.js`, `POST /ai`). The free allowance is 10,000 units a day; one video uses about
+50–200. No extra key is needed. The agent only chooses and checks pictures: it never writes or changes the
+Quran text or the recitation. If the AI is unavailable, the bot picks a background at random as before.
+To turn the agent off, add the variable `AI_DIRECTOR` = `off`. Code: `bot/director.py`.
 
 ---
 
@@ -101,7 +118,8 @@ every 10 minutes instead. The check also makes the 08:05 and 20:05 videos if Git
 | Posting times | `.github/workflows/make-video.yml`, the `cron` lines (time is UTC; UAE = UTC+4) |
 | Passages | `data/passages.json` (`s` = surah, `from`/`to` = verses) |
 | Reciters | `data/reciters.json` (folder names from https://everyayah.com/recitations_ayat.html) |
-| Background scenes | `data/scenes.json` (search words) |
+| Background scenes | `data/scenes.json` (search ideas for the AI director; also used when the AI is off) |
+| AI director on/off | variable `AI_DIRECTOR` = `off` (default on) |
 | Only Instagram, or only TikTok | Settings → Secrets and variables → Actions → **Variables** → add `POST_PLATFORMS` = `instagram` |
 | Maximum length (seconds) | same place, variable `MAX_SECONDS` (default 100) |
 

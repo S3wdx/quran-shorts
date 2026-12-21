@@ -8,7 +8,10 @@
 //
 // Secrets (Cloudflare dashboard → the worker → Settings → Variables and Secrets):
 //   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, GITHUB_TOKEN (fine-grained, Actions: read and write on the repo)
-// Plain variable: GITHUB_REPO (owner/name). KV binding: QUEUE.
+// Plain variable: GITHUB_REPO (owner/name). KV binding: QUEUE. Workers AI binding: AI.
+//
+// POST /ai is the "brain" of the Creative Director agent: the GitHub bot sends it a model name and
+// the chat input, and it runs the model on Cloudflare's free Workers AI allowance.
 
 const enc = new TextEncoder();
 
@@ -20,6 +23,7 @@ async function sha256hex(text) {
 // Both shared keys are derived from the bot token, which GitHub and the listener both hold.
 const webhookKey = (env) => sha256hex("quran-shorts:webhook:" + env.TELEGRAM_BOT_TOKEN);
 const queueKey = (env) => sha256hex("quran-shorts:queue:" + env.TELEGRAM_BOT_TOKEN);
+const aiKey = (env) => sha256hex("quran-shorts:ai:" + env.TELEGRAM_BOT_TOKEN);
 
 async function tg(env, method, body) {
   const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/${method}`, {
@@ -162,11 +166,34 @@ async function onUpdates(request, env) {
   return Response.json({ ok: true, result });
 }
 
+// POST /ai {model, input} → {ok, result}. GET /ai/models lists the text models (for setup checks).
+async function onAI(request, env) {
+  if (request.headers.get("x-ai-key") !== (await aiKey(env))) {
+    return new Response("forbidden", { status: 403 });
+  }
+  try {
+    if (request.method === "GET") {
+      const models = await env.AI.models({ task: "Text Generation", per_page: 200 });
+      return Response.json({ ok: true, result: models.map((m) => ({ name: m.name, properties: m.properties })) });
+    }
+    const { model, input } = await request.json();
+    if (typeof model !== "string" || !model.startsWith("@cf/")) {
+      return Response.json({ ok: false, error: "unknown model" }, { status: 400 });
+    }
+    const t = Date.now();
+    const result = await env.AI.run(model, input);
+    return Response.json({ ok: true, ms: Date.now() - t, result });
+  } catch (e) {
+    return Response.json({ ok: false, error: String(e?.message || e) }, { status: 502 });
+  }
+}
+
 export default {
   async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
     if (request.method === "POST" && pathname === "/telegram") return onTelegram(request, env, ctx);
     if (request.method === "GET" && pathname === "/updates") return onUpdates(request, env);
+    if (pathname === "/ai" || pathname === "/ai/models") return onAI(request, env);
     if (pathname === "/") return new Response("Quran Shorts listener is running.");
     return new Response("not found", { status: 404 });
   },

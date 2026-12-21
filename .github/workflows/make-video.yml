@@ -40,6 +40,7 @@ jobs:
       - name: Make the video and send it to Telegram
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          AI_DIRECTOR: ${{ vars.AI_DIRECTOR || 'on' }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

@@ -15,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as c  # noqa: E402
+import director  # noqa: E402
 import render  # noqa: E402
 
 BASMALA_AR = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
@@ -99,26 +100,30 @@ def build(state, rng, workdir, local_bg=None):
            "subtitle": f"Surah {info['en']} · {ref}", "reciter": rec["name"], "reciter_tag": rec["tag"], "reciter_ar": rec["ar"],
            "seconds": round(total, 1)}
 
+    out, preview = workdir / f"quran_{job['id']}.mp4", workdir / f"preview_{job['id']}.mp4"
     if local_bg:
         bg, scene = Path(local_bg), {"id": 0, "page": "local file", "author": "", "source": "local"}
         job["scene"] = "local"
+        job.update(render.render(job, segments, times, workdir / "audio.wav", total, bg, out, preview, workdir, rng))
     else:
-        recent_ids = {h.get("pexels_id") for h in state["history"][-200:]}
-        recent_scenes = [h.get("scene") for h in state["history"][-3:]]
         scene = None
-        for q in rng.sample([s for s in scenes if s not in recent_scenes], k=min(6, len(scenes))):
-            scene = c.stock_pick(q, total + 2, recent_ids, rng)
-            if scene:
-                job["scene"] = q
+        avoid = {h.get("pexels_id") for h in state["history"][-200:]}
+        recent_scenes = [h.get("scene") for h in state["history"][-3:] if h.get("scene")]
+        rejected = ""
+        for attempt in range(2):  # the checker may reject the first render once
+            scene, query, note = pick_background(job, segments, scenes, recent_scenes, avoid, total + 2, rng, rejected)
+            job["scene"], job["director_note"] = query, note
+            bg = c.download(scene["url"], workdir / f"background_{attempt}.mp4")
+            job.update(render.render(job, segments, times, workdir / "audio.wav", total, bg, out, preview, workdir, rng))
+            verdict = check_video(out, job, times, workdir)
+            job["review"] = verdict
+            if verdict["ok"] is not False or attempt == 1 or not job.get("director_ai"):
                 break
-        if not scene:
-            raise RuntimeError("The stock video site returned no usable video for 6 different scenes")
-        bg = c.download(scene["url"], workdir / "background.mp4")
+            rejected = verdict["problem"] or "the checker found a problem"
+            job["retried"] = rejected
+            avoid.add(scene["id"])
+            print("checker rejected the video, choosing another background:", rejected)
     job["pexels_id"], job["pexels_page"], job["source"] = scene["id"], scene["page"], scene["source"]
-
-    out, preview = workdir / f"quran_{job['id']}.mp4", workdir / f"preview_{job['id']}.mp4"
-    extra = render.render(job, segments, times, workdir / "audio.wav", total, bg, out, preview, workdir, rng)
-    job.update(extra)
     job["caption"] = caption_for(job, segments)
     # cover: a moment when the first verse is fully on screen (not the start of the video);
     # after a Bismillah, the first real verse, which says more about the video
@@ -126,6 +131,53 @@ def build(state, rng, workdir, local_bg=None):
     first_start, first_end = times[first]
     job["cover_ms"] = int((first_start + min(1.5, (first_end - first_start) / 2)) * 1000)
     return job, out, preview
+
+
+def pick_background(job, segments, scenes, recent_scenes, avoid, min_seconds, rng, rejected=""):
+    """Ask the Creative Director agent; if the AI is not available, choose at random as before."""
+    if os.environ.get("AI_DIRECTOR", "on").lower() != "off":
+        try:
+            clip, query, note = director.choose_background(job, segments, scenes, recent_scenes, avoid, min_seconds,
+                                                           rng, rejected)
+            job["director_ai"] = True
+            return clip, query, note
+        except Exception as e:  # never let the AI stop the video
+            print("director unavailable, choosing at random:", e)
+    job["director_ai"] = False
+    for q in rng.sample([s for s in scenes if s not in recent_scenes], k=min(6, len(scenes))):
+        clip = c.stock_pick(q, min_seconds, avoid, rng)
+        if clip:
+            return clip, q, ""
+    raise RuntimeError("The stock video site returned no usable video for 6 different scenes")
+
+
+def check_video(out, job, times, workdir):
+    """Ask the AI checker to look at the finished video. ok is None when the check could not run."""
+    if not job.get("director_ai"):
+        return {"ok": None, "problem": "", "summary": ""}
+    try:
+        ok, problem, summary = director.review_render(out, job, times, workdir)
+        return {"ok": ok, "problem": problem, "summary": summary}
+    except Exception as e:
+        print("checker unavailable:", e)
+        return {"ok": None, "problem": "", "summary": ""}
+
+
+def director_lines(job):
+    """What the agent did, for the approval message."""
+    if not job.get("director_ai"):
+        return "\n🎲 Background chosen at random (AI director not available)"
+    lines = [f"\n🎬 Director: {job.get('director_note') or 'chose this scene'}"]
+    r = job.get("review") or {}
+    if r.get("ok") is True:
+        lines.append(f"🔍 Check passed: {r.get('summary') or 'looks good'}")
+    elif r.get("ok") is False:
+        lines.append(f"⚠️ Checker still worried: {r.get('problem')}")
+    else:
+        lines.append("🔍 Check skipped (AI not available)")
+    if job.get("retried"):
+        lines.append(f"♻️ First background was rejected: {job['retried']}")
+    return "\n".join(lines)
 
 
 def keyboard(job_id):
@@ -197,7 +249,8 @@ def run(force=False, local_bg=None, send=True, seed=None, slot=None):
     job["made_at"] = now()
     job["status"] = "pending"
     caption_note = (f"🕌 New video ready for approval\n\n{job['title_en']} {job['ref']}: {job['theme']}\n"
-                    f"🎙 {job['reciter']} · {job['seconds']:.0f}s\n🌲 {job['scene']} ({job['source']}) · look: {job['look']}")
+                    f"🎙 {job['reciter']} · {job['seconds']:.0f}s\n🌲 {job['scene']} ({job['source']}) · look: {job['look']}"
+                    + director_lines(job))[:1024]
     with open(preview, "rb") as f:
         msg = c.tg("sendVideo", files={"video": f}, chat_id=c.env("TELEGRAM_CHAT_ID"), caption=caption_note,
                    supports_streaming=True, width=720, height=1280, reply_markup=keyboard(job["id"]))
