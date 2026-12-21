@@ -178,7 +178,17 @@ def tg(method, files=None, **params):
     token = env("TELEGRAM_BOT_TOKEN")
     url = f"https://api.telegram.org/bot{token}/{method}"
     data = {k: (json.dumps(v) if isinstance(v, (dict, list, bool)) else v) for k, v in params.items()}
-    r = requests.post(url, data=data, files=files, timeout=300)
+    for attempt in range(3):
+        try:
+            if files:
+                for f in files.values():
+                    f.seek(0)
+            r = requests.post(url, data=data, files=files, timeout=300)
+            break
+        except requests.ConnectionError:
+            if attempt == 2:
+                raise
+            time.sleep(5 * (attempt + 1))  # brief network drop: try again
     j = r.json()
     if not j.get("ok"):
         raise RuntimeError(f"Telegram {method} failed: {j.get('description')}")
