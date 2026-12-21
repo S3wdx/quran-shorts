@@ -55,6 +55,33 @@ In this repository: **Settings → Secrets and variables → Actions → New rep
 2. Click **Make video** → **Run workflow** → **Run workflow**.
 3. After about 3 to 5 minutes, the video arrives on Telegram with the buttons.
 
+### 6. A reliable timer (recommended, free)
+GitHub's own timer often runs late or skips runs. A free outside timer, cron-job.org, can start the check
+every 10 minutes instead. The check also makes the 08:05 and 20:05 videos if GitHub skipped them.
+
+**a) A GitHub token that can only start this bot**
+1. Open https://github.com/settings/personal-access-tokens/new
+2. Name: `cron-job quran-shorts`. Expiration: choose **No expiration** (or 1 year and renew it).
+3. **Repository access:** Only select repositories → `S3wdx/quran-shorts`.
+4. **Permissions → Repository permissions → Actions:** **Read and write**. Leave everything else as is.
+5. **Generate token** and copy it (it starts with `github_pat_`).
+
+**b) The timer**
+1. Make a free account at https://console.cron-job.org/signup
+2. **Create cronjob**:
+   - Title: `Quran Shorts check`
+   - URL: `https://api.github.com/repos/S3wdx/quran-shorts/actions/workflows/check-approval.yml/dispatches`
+   - Execution schedule: **Every 10 minutes**
+3. Open the **Advanced** tab:
+   - Request method: **POST**
+   - Headers (add 3):
+     - `Authorization` = `Bearer github_pat_...` (your token)
+     - `Accept` = `application/vnd.github+json`
+     - `Content-Type` = `application/json`
+   - Request body: `{"ref":"main"}`
+4. Save, then press **Test run**. A good result is **204 No Content**, and a new "Check approval" run appears
+   in the Actions tab.
+
 ---
 
 ## Daily use
@@ -64,6 +91,7 @@ In this repository: **Settings → Secrets and variables → Actions → New rep
 - Buttons are checked every 10 minutes, so the post goes out within about 10 to 20 minutes of your tap.
   You'll get a message with the links when it's live.
 - Send `/new` to the bot to make an extra video any time, or `/status` to see what is waiting.
+- If GitHub skips the 08:05 or 20:05 run, the next check makes that video instead.
 - If you haven't answered within 10 hours, the next run makes a fresh video; sooner than that, it reminds you instead.
 
 ## Changing things
