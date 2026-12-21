@@ -2,7 +2,9 @@ name: Make video
 
 on:
   schedule:
-    # 16:05 UTC = 20:05 UAE time. Change the time here (cron is always in UTC).
+    # Twice a day: 04:05 UTC = 08:05 UAE time, and 16:05 UTC = 20:05 UAE time.
+    # Change the times here (cron is always in UTC; UAE = UTC+4).
+    - cron: "5 4 * * *"
     - cron: "5 16 * * *"
   workflow_dispatch:
     inputs:

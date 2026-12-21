@@ -36,13 +36,27 @@ def reciter_order(state, reciters, rng):
     return [r for r in order if r["name"] not in recent] + [r for r in order if r["name"] in recent]
 
 
+def hashtag(text):
+    """Arabic hashtag: letters without vowel marks, words joined with _."""
+    return "#" + "_".join(c.skeleton(w) for w in text.split())
+
+
 def caption_for(job, segments):
-    lines = [f"{job['title_en']} ({job['title_ar']}) · {job['ref']}", "", job["theme"], ""]
-    body = "\n".join(f"﴿{s['n']}﴾ {s['en']}" if s["n"] else s["en"] for s in segments)
-    lines += [body[:1400], "", f"Recited by {job['reciter']}", ""]
-    tags = ["#Quran", "#القرآن_الكريم", "#Islam", "#QuranRecitation", "#تلاوة", "#Allah", "#Muslim",
-            f"#{job['reciter_tag']}", "#" + "".join(ch for ch in job["title_en"] if ch.isalnum())]
-    lines.append(" ".join(tags))
+    """Arabic caption: the verses themselves, the reference, the reciter and Arabic hashtags."""
+    parts, size = [], 0
+    for s in segments:
+        piece = s["ar"] + (f" ﴿{render.ar_digits(s['n'])}﴾" if s["n"] else "")
+        if size + len(piece) > 1600:  # Instagram and TikTok allow 2,200 characters
+            parts.append("…")
+            break
+        parts.append(piece)
+        size += len(piece) + 1
+    first, last = job["passage"].split(":")[1].split("-")
+    ayat = render.ar_digits(first) if first == last else f"{render.ar_digits(first)}-{render.ar_digits(last)}"
+    word = "الآية" if first == last else "الآيات"
+    lines = [" ".join(parts), "", f"[{job['title_ar']} - {word} {ayat}]", "", f"🎙 بصوت القارئ {job['reciter_ar']}", "",
+             " ".join(["#القرآن_الكريم", "#قرآن", "#تلاوة", "#تلاوة_خاشعة", "#راحة_نفسية", "#اسلام",
+                       hashtag(job["title_ar"]), hashtag(job["reciter_ar"]), "#Quran"])]
     return "\n".join(lines)
 
 
@@ -81,7 +95,7 @@ def build(state, rng, workdir, local_bg=None):
 
     job = {"id": uuid.uuid4().hex[:10], "passage": f"{p['s']}:{p['from']}-{p['to']}", "ref": ref,
            "theme": p["theme"], "title_ar": info["ar"], "title_en": f"Surah {info['en']}",
-           "subtitle": f"Surah {info['en']} · {ref}", "reciter": rec["name"], "reciter_tag": rec["tag"],
+           "subtitle": f"Surah {info['en']} · {ref}", "reciter": rec["name"], "reciter_tag": rec["tag"], "reciter_ar": rec["ar"],
            "seconds": round(total, 1)}
 
     if local_bg:
@@ -127,7 +141,7 @@ def run(force=False, local_bg=None, send=True, seed=None):
     pending = state["pending"]
     if pending and not force:
         made = dt.datetime.fromisoformat(pending["made_at"])
-        if dt.datetime.now(dt.timezone.utc) - made < dt.timedelta(hours=20):
+        if dt.datetime.now(dt.timezone.utc) - made < dt.timedelta(hours=10):
             c.tg_safe(f"⏳ Still waiting for your answer on {pending['title_en']} {pending['ref']}. "
                       "Tap a button on that video (or send /new for a fresh one).")
             return None

@@ -1,12 +1,13 @@
 # Quran Shorts bot
 
-Every day this makes a vertical Quran recitation video and sends it to you on Telegram.
+Twice a day this makes a vertical Quran recitation video and sends it to you on Telegram.
 Nothing is posted until you tap **✅ Post it**. Then it goes to Instagram and TikTok through Zernio.
 
 Each video is different:
 - **Passage:** one of 75 meaningful passages in `data/passages.json`. None repeats until all have been used.
 - **Reciter:** one of 20 famous reciters in `data/reciters.json`, never the same as the last 3 videos.
 - **Background:** real stock footage from Pixabay (forests, rain, mountains, sea, desert, stars…) in `data/scenes.json`, never the same clip twice.
+- **Caption:** in Arabic: the verses themselves, the surah and verse numbers, the reciter and Arabic hashtags.
 - **Look:** a random colour grade, slow camera drift and accent colour.
 
 The recitation is always a real recording (everyayah.com), and the text is the Uthmani script with the
@@ -58,18 +59,18 @@ In this repository: **Settings → Secrets and variables → Actions → New rep
 
 ## Daily use
 
-- A new video arrives every day at **20:05 UAE time**.
+- A new video arrives **twice a day, at 08:05 and 20:05 UAE time**.
 - Tap **✅ Post it** to publish to Instagram and TikTok, **🔄 Make another** for a different one, or **❌ Skip**.
 - Buttons are checked every 10 minutes, so the post goes out within about 10 to 20 minutes of your tap.
   You'll get a message with the links when it's live.
 - Send `/new` to the bot to make an extra video any time, or `/status` to see what is waiting.
-- If you haven't answered, the next day's run reminds you instead of making another video.
+- If you haven't answered within 10 hours, the next run makes a fresh video; sooner than that, it reminds you instead.
 
 ## Changing things
 
 | What | Where |
 |---|---|
-| Posting time | `.github/workflows/make-video.yml`, the `cron` line (time is UTC; UAE = UTC+4) |
+| Posting times | `.github/workflows/make-video.yml`, the `cron` lines (time is UTC; UAE = UTC+4) |
 | Passages | `data/passages.json` (`s` = surah, `from`/`to` = verses) |
 | Reciters | `data/reciters.json` (folder names from https://everyayah.com/recitations_ayat.html) |
 | Background scenes | `data/scenes.json` (search words) |
