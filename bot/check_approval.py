@@ -78,6 +78,13 @@ def main():
             raise SystemExit("This Telegram bot is connected to something else (a webhook, e.g. n8n). "
                              "Create a separate bot with @BotFather for this project.")
         raise
+    print(f"Telegram returned {len(updates)} new update(s) after id {state['tg_offset']}")
+    if not updates:
+        try:
+            info = c.tg("getWebhookInfo")
+            print("webhook:", info.get("url") or "none", "| waiting updates:", info.get("pending_update_count"))
+        except Exception as e:
+            print("could not read webhook info:", e)
     try:
         for u in updates:
             state["tg_offset"] = u["update_id"]
