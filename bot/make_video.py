@@ -4,6 +4,7 @@ Run: python bot/make_video.py [--force] [--local-background FILE] [--no-send]
 """
 import argparse
 import datetime as dt
+import os
 import random
 import shutil
 import subprocess
@@ -136,8 +137,35 @@ def ensure_tools():
                    shell=True, check=True)
 
 
-def run(force=False, local_bg=None, send=True, seed=None):
+def current_slot(now=None):
+    """The latest posting time at or before now. SLOTS_UTC lists the times in UTC, e.g. "04:05,16:05"."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    times = []
+    for t in os.environ.get("SLOTS_UTC", "04:05,16:05").split(","):
+        h, m = (int(x) for x in t.strip().split(":"))
+        for days_back in (0, 1):
+            slot = (now - dt.timedelta(days=days_back)).replace(hour=h, minute=m, second=0, microsecond=0)
+            if slot <= now:
+                times.append(slot)
+    return max(times)
+
+
+def slot_is_due(state, now=None):
+    """True when the latest posting time has passed (within 8 hours) and no video was made for it yet.
+    GitHub sometimes skips scheduled runs, so every approval check also calls this to catch up."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    slot = current_slot(now)
+    return state.get("last_slot") != slot.isoformat() and now - slot < dt.timedelta(hours=8)
+
+
+def run(force=False, local_bg=None, send=True, seed=None, slot=None):
     state = c.load_state()
+    if slot is not None:
+        if state.get("last_slot") == slot.isoformat():
+            print("a video was already made for", slot.isoformat())
+            return None
+        state["last_slot"] = slot.isoformat()  # marked first, so a failure is reported once, not every 10 minutes
+        c.save_state(state)
     pending = state["pending"]
     if pending and not force:
         made = dt.datetime.fromisoformat(pending["made_at"])
@@ -181,9 +209,11 @@ def main():
     ap.add_argument("--local-background", help="use this video file instead of Pexels (for testing)")
     ap.add_argument("--no-send", action="store_true", help="only render; do not upload or message")
     ap.add_argument("--seed", type=int)
+    ap.add_argument("--slot", action="store_true", help="scheduled run: make the video for the current posting time")
     a = ap.parse_args()
     try:
-        run(force=a.force, local_bg=a.local_background, send=not a.no_send, seed=a.seed)
+        run(force=a.force, local_bg=a.local_background, send=not a.no_send, seed=a.seed,
+            slot=current_slot() if a.slot else None)
     except Exception as e:
         traceback.print_exc()
         if not a.no_send:

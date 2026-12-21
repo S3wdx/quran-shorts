@@ -44,7 +44,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           POST_PLATFORMS: ${{ vars.POST_PLATFORMS || 'instagram,tiktok' }}
           MAX_SECONDS: ${{ vars.MAX_SECONDS || '100' }}
-        run: python bot/make_video.py ${{ (github.event_name == 'workflow_dispatch' && inputs.force) && '--force' || '' }}
+        run: python bot/make_video.py ${{ github.event_name == 'schedule' && '--slot' || ((github.event_name == 'workflow_dispatch' && inputs.force) && '--force' || '') }}
       - name: Save state
         if: always()
         run: bash .github/save-state.sh

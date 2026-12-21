@@ -105,6 +105,9 @@ def main():
                 elif text.startswith("/start") or text.startswith("/help"):
                     c.tg_text(f"Your chat id is {m['chat']['id']}.\n/new: make a video now\n/status: what is waiting")
             c.save_state(state)
+        if make_video.slot_is_due(state):
+            make_video.run(slot=make_video.current_slot())
+            state.update(c.load_state())
     except Exception as e:
         traceback.print_exc()
         c.tg_safe(f"⚠️ Something went wrong:\n{e}")
