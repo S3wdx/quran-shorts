@@ -1,5 +1,35 @@
 {
- "pending": null,
+ "pending": {
+  "id": "c06528c57b",
+  "passage": "17:23-24",
+  "ref": "17:23-24",
+  "theme": "Kindness to parents",
+  "title_ar": "سُورَةُ الإِسۡرَاءِ",
+  "title_en": "Surah Al-Israa",
+  "subtitle": "Surah Al-Israa · 17:23-24",
+  "reciter": "Muhammad Jibreel",
+  "reciter_tag": "MuhammadJibreel",
+  "reciter_ar": "محمد جبريل",
+  "seconds": 43.1,
+  "director_ai": true,
+  "scene": "gentle forest mist",
+  "director_note": "The calm lake with morning mist and sunrise creates a peaceful, meditative atmosphere that perfectly complements the themes of mercy and humility.",
+  "look": "cool",
+  "review": {
+   "ok": true,
+   "problem": "",
+   "summary": "A calm, misty forest background with clear white text."
+  },
+  "pexels_id": "pb-177223",
+  "pexels_page": "https://pixabay.com/videos/id-177223/",
+  "source": "Pixabay",
+  "caption": "۞ وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوٓا۟ إِلَّآ إِيَّاهُ وَبِٱلْوَٰلِدَيْنِ إِحْسَٰنًا ۚ إِمَّا يَبْلُغَنَّ عِندَكَ ٱلْكِبَرَ أَحَدُهُمَآ أَوْ كِلَاهُمَا فَلَا تَقُل لَّهُمَآ أُفٍّۢ وَلَا تَنْهَرْهُمَا وَقُل لَّهُمَا قَوْلًۭا كَرِيمًۭا ﴿٢٣﴾ وَٱخْفِضْ لَهُمَا جَنَاحَ ٱلذُّلِّ مِنَ ٱلرَّحْمَةِ وَقُل رَّبِّ ٱرْحَمْهُمَا كَمَا رَبَّيَانِى صَغِيرًۭا ﴿٢٤﴾\n\n[سُورَةُ الإِسۡرَاءِ - الآيات ٢٣-٢٤]\n\n🎙 بصوت القارئ محمد جبريل\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_الإسراء #محمد_جبريل #Quran",
+  "cover_ms": 2500,
+  "video_url": "https://media.zernio.com/temp/1797912859314_ce4cd86c6afa30ff_quran_c06528c57b.mp4",
+  "made_at": "2026-12-22T04:14:21+00:00",
+  "status": "pending",
+  "tg_message_id": 29
+ },
  "history": [
   {
    "id": "6b292c5ab3",
@@ -99,5 +129,5 @@
   }
  ],
  "tg_offset": 952987127,
- "last_slot": "2026-12-21T16:05:00+00:00"
+ "last_slot": "2026-12-22T04:05:00+00:00"
 }
