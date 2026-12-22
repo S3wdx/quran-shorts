@@ -1,5 +1,35 @@
 {
- "pending": null,
+ "pending": {
+  "id": "1e3e2db074",
+  "passage": "39:10-10",
+  "ref": "39:10",
+  "theme": "Reward without measure",
+  "title_ar": "سُورَةُ الزُّمَرِ",
+  "title_en": "Surah Az-Zumar",
+  "subtitle": "Surah Az-Zumar · 39:10",
+  "reciter": "Ahmed Al-Ajmi",
+  "reciter_tag": "AhmedAlAjmi",
+  "reciter_ar": "أحمد بن علي العجمي",
+  "seconds": 28.6,
+  "director_ai": true,
+  "scene": "vast mountain range clouds",
+  "director_note": "The golden light and vast, flowing clouds over the mountains perfectly capture the themes of spaciousness and infinite reward.",
+  "look": "natural",
+  "review": {
+   "ok": true,
+   "problem": "",
+   "summary": "A beautiful view of a mountain range under a golden sky."
+  },
+  "pexels_id": "pb-152529",
+  "pexels_page": "https://pixabay.com/videos/id-152529/",
+  "source": "Pixabay",
+  "caption": "قُلْ يَٰعِبَادِ ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ رَبَّكُمْ ۚ لِلَّذِينَ أَحْسَنُوا۟ فِى هَٰذِهِ ٱلدُّنْيَا حَسَنَةٌۭ ۗ وَأَرْضُ ٱللَّهِ وَٰسِعَةٌ ۗ إِنَّمَا يُوَفَّى ٱلصَّٰبِرُونَ أَجْرَهُم بِغَيْرِ حِسَابٍۢ ﴿١٠﴾\n\n[سُورَةُ الزُّمَرِ - الآية ١٠]\n\n🎙 بصوت القارئ أحمد بن علي العجمي\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_الزمر #أحمد_بن_علي_العجمي #Quran",
+  "cover_ms": 2500,
+  "video_url": "https://media.zernio.com/temp/1797956485699_71126802869ee22a_quran_1e3e2db074.mp4",
+  "made_at": "2026-12-22T16:21:27+00:00",
+  "status": "pending",
+  "tg_message_id": 33
+ },
  "history": [
   {
    "id": "6b292c5ab3",
@@ -131,5 +161,5 @@
   }
  ],
  "tg_offset": 952987128,
- "last_slot": "2026-12-22T04:05:00+00:00"
+ "last_slot": "2026-12-22T16:05:00+00:00"
 }
