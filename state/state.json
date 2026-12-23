@@ -1,35 +1,5 @@
 {
- "pending": {
-  "id": "1a8b26b04b",
-  "passage": "2:201-201",
-  "ref": "2:201",
-  "theme": "Good in this world and the next",
-  "title_ar": "سُورَةُ البَقَرَةِ",
-  "title_en": "Surah Al-Baqara",
-  "subtitle": "Surah Al-Baqara · 2:201",
-  "reciter": "Hani Ar-Rifai",
-  "reciter_tag": "HaniArRifai",
-  "reciter_ar": "هاني الرفاعي",
-  "seconds": 17.6,
-  "director_ai": true,
-  "scene": "calm lake reflection",
-  "director_note": "The calm lake and its clear reflection serve as a beautiful metaphor for the duality of the prayer for good in both this world and the next.",
-  "look": "golden",
-  "review": {
-   "ok": true,
-   "problem": "",
-   "summary": "A calm lake with reflections of mountains and sky."
-  },
-  "pexels_id": "pb-28745",
-  "pexels_page": "https://pixabay.com/videos/id-28745/",
-  "source": "Pixabay",
-  "caption": "وَمِنْهُم مَّن يَقُولُ رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةًۭ وَفِى ٱلْءَاخِرَةِ حَسَنَةًۭ وَقِنَا عَذَابَ ٱلنَّارِ ﴿٢٠١﴾\n\n[سُورَةُ البَقَرَةِ - الآية ٢٠١]\n\n🎙 بصوت القارئ هاني الرفاعي\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_البقرة #هاني_الرفاعي #Quran",
-  "cover_ms": 2500,
-  "video_url": "https://media.zernio.com/temp/1798042388504_969a7f51c77c12b1_quran_1a8b26b04b.mp4",
-  "made_at": "2026-12-23T16:13:10+00:00",
-  "status": "pending",
-  "tg_message_id": 39
- },
+ "pending": null,
  "history": [
   {
    "id": "6b292c5ab3",
@@ -221,8 +191,40 @@
    "made_at": "2026-12-23T04:12:08+00:00",
    "status": "expired",
    "tg_message_id": 37
+  },
+  {
+   "id": "1a8b26b04b",
+   "passage": "2:201-201",
+   "ref": "2:201",
+   "theme": "Good in this world and the next",
+   "title_ar": "سُورَةُ البَقَرَةِ",
+   "title_en": "Surah Al-Baqara",
+   "subtitle": "Surah Al-Baqara · 2:201",
+   "reciter": "Hani Ar-Rifai",
+   "reciter_tag": "HaniArRifai",
+   "reciter_ar": "هاني الرفاعي",
+   "seconds": 17.6,
+   "director_ai": true,
+   "scene": "calm lake reflection",
+   "director_note": "The calm lake and its clear reflection serve as a beautiful metaphor for the duality of the prayer for good in both this world and the next.",
+   "look": "golden",
+   "review": {
+    "ok": true,
+    "problem": "",
+    "summary": "A calm lake with reflections of mountains and sky."
+   },
+   "pexels_id": "pb-28745",
+   "pexels_page": "https://pixabay.com/videos/id-28745/",
+   "source": "Pixabay",
+   "caption": "وَمِنْهُم مَّن يَقُولُ رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةًۭ وَفِى ٱلْءَاخِرَةِ حَسَنَةًۭ وَقِنَا عَذَابَ ٱلنَّارِ ﴿٢٠١﴾\n\n[سُورَةُ البَقَرَةِ - الآية ٢٠١]\n\n🎙 بصوت القارئ هاني الرفاعي\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_البقرة #هاني_الرفاعي #Quran",
+   "cover_ms": 2500,
+   "video_url": "https://media.zernio.com/temp/1798042388504_969a7f51c77c12b1_quran_1a8b26b04b.mp4",
+   "made_at": "2026-12-23T16:13:10+00:00",
+   "status": "posted",
+   "tg_message_id": 39,
+   "zernio_post_id": "6b2bf5ccda687a0fc189f3c0"
   }
  ],
- "tg_offset": 952987129,
+ "tg_offset": 952987130,
  "last_slot": "2026-12-23T16:05:00+00:00"
 }
