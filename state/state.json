@@ -1,5 +1,35 @@
 {
- "pending": null,
+ "pending": {
+  "id": "094758cce8",
+  "passage": "3:139-139",
+  "ref": "3:139",
+  "theme": "Do not lose heart",
+  "title_ar": "سُورَةُ آلِ عِمۡرَانَ",
+  "title_en": "Surah Aal-i-Imraan",
+  "subtitle": "Surah Aal-i-Imraan · 3:139",
+  "reciter": "Abdulrahman Al-Sudais",
+  "reciter_tag": "Sudais",
+  "reciter_ar": "عبد الرحمن السديس",
+  "seconds": 10.4,
+  "director_ai": true,
+  "scene": "sunrise through clouds",
+  "director_note": "The golden light on the majestic mountain peak symbolizes strength and the glory of faith, perfectly matching the theme of not weakening.",
+  "look": "moody",
+  "review": {
+   "ok": true,
+   "problem": "",
+   "summary": "Calm nature footage of mountains and clouds at sunrise."
+  },
+  "pexels_id": "pb-153821",
+  "pexels_page": "https://pixabay.com/videos/id-153821/",
+  "source": "Pixabay",
+  "caption": "وَلَا تَهِنُوا۟ وَلَا تَحْزَنُوا۟ وَأَنتُمُ ٱلْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ ﴿١٣٩﴾\n\n[سُورَةُ آلِ عِمۡرَانَ - الآية ١٣٩]\n\n🎙 بصوت القارئ عبد الرحمن السديس\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_ال_عمران #عبد_الرحمن_السديس #Quran",
+  "cover_ms": 2500,
+  "video_url": "https://media.zernio.com/temp/1797999125448_7eac0f7257a130fb_quran_094758cce8.mp4",
+  "made_at": "2026-12-23T04:12:08+00:00",
+  "status": "pending",
+  "tg_message_id": 37
+ },
  "history": [
   {
    "id": "6b292c5ab3",
@@ -163,5 +193,5 @@
   }
  ],
  "tg_offset": 952987129,
- "last_slot": "2026-12-22T16:05:00+00:00"
+ "last_slot": "2026-12-23T04:05:00+00:00"
 }
