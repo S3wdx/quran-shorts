@@ -1,5 +1,35 @@
 {
- "pending": null,
+ "pending": {
+  "id": "751508f76d",
+  "passage": "25:74-74",
+  "ref": "25:74",
+  "theme": "Comfort of our eyes",
+  "title_ar": "سُورَةُ الفُرۡقَانِ",
+  "title_en": "Surah Al-Furqaan",
+  "subtitle": "Surah Al-Furqaan · 25:74",
+  "reciter": "Saud Al-Shuraim",
+  "reciter_tag": "Shuraim",
+  "reciter_ar": "سعود الشريم",
+  "seconds": 15.4,
+  "director_ai": true,
+  "scene": "golden hour forest clearing",
+  "director_note": "The warm, golden sunlight and misty autumn forest create a peaceful and comforting atmosphere that perfectly matches the verse's theme.",
+  "look": "warm",
+  "review": {
+   "ok": true,
+   "problem": "",
+   "summary": "A calm forest scene during golden hour with clear white text."
+  },
+  "pexels_id": "pb-189575",
+  "pexels_page": "https://pixabay.com/videos/id-189575/",
+  "source": "Pixabay",
+  "caption": "وَٱلَّذِينَ يَقُولُونَ رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّٰتِنَا قُرَّةَ أَعْيُنٍۢ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا ﴿٧٤﴾\n\n[سُورَةُ الفُرۡقَانِ - الآية ٧٤]\n\n🎙 بصوت القارئ سعود الشريم\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_الفرقان #سعود_الشريم #Quran",
+  "cover_ms": 2500,
+  "video_url": "https://media.zernio.com/temp/1798085614606_0a7bbf82828ab77b_quran_751508f76d.mp4",
+  "made_at": "2026-12-24T04:13:35+00:00",
+  "status": "pending",
+  "tg_message_id": 44
+ },
  "history": [
   {
    "id": "6b292c5ab3",
@@ -226,5 +256,5 @@
   }
  ],
  "tg_offset": 952987131,
- "last_slot": "2026-12-23T16:05:00+00:00"
+ "last_slot": "2026-12-24T04:05:00+00:00"
 }
