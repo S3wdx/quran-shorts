@@ -1,5 +1,35 @@
 {
- "pending": null,
+ "pending": {
+  "id": "6c76eba016",
+  "passage": "2:155-157",
+  "ref": "2:155-157",
+  "theme": "Glad tidings to the patient",
+  "title_ar": "سُورَةُ البَقَرَةِ",
+  "title_en": "Surah Al-Baqara",
+  "subtitle": "Surah Al-Baqara · 2:155-157",
+  "reciter": "Nasser Al-Qatami",
+  "reciter_tag": "NasserAlQatami",
+  "reciter_ar": "ناصر القطامي",
+  "seconds": 57.5,
+  "director_ai": true,
+  "scene": "misty forest",
+  "director_note": "The transition from mist to warm sunlight beautifully symbolizes the journey from trials to Allah's mercy and blessings mentioned in the verses.",
+  "look": "soft",
+  "review": {
+   "ok": true,
+   "problem": "",
+   "summary": "A dark, misty forest background."
+  },
+  "pexels_id": "pb-327145",
+  "pexels_page": "https://pixabay.com/videos/id-327145/",
+  "source": "Pixabay",
+  "caption": "وَلَنَبْلُوَنَّكُم بِشَىْءٍۢ مِّنَ ٱلْخَوْفِ وَٱلْجُوعِ وَنَقْصٍۢ مِّنَ ٱلْأَمْوَٰلِ وَٱلْأَنفُسِ وَٱلثَّمَرَٰتِ ۗ وَبَشِّرِ ٱلصَّٰبِرِينَ ﴿١٥٥﴾ ٱلَّذِينَ إِذَآ أَصَٰبَتْهُم مُّصِيبَةٌۭ قَالُوٓا۟ إِنَّا لِلَّهِ وَإِنَّآ إِلَيْهِ رَٰجِعُونَ ﴿١٥٦﴾ أُو۟لَٰٓئِكَ عَلَيْهِمْ صَلَوَٰتٌۭ مِّن رَّبِّهِمْ وَرَحْمَةٌۭ ۖ وَأُو۟لَٰٓئِكَ هُمُ ٱلْمُهْتَدُونَ ﴿١٥٧﴾\n\n[سُورَةُ البَقَرَةِ - الآيات ١٥٥-١٥٧]\n\n🎙 بصوت القارئ ناصر القطامي\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_البقرة #ناصر_القطامي #Quran",
+  "cover_ms": 2500,
+  "video_url": "https://media.zernio.com/temp/1798128802165_0e00e44de5a5bce2_quran_6c76eba016.mp4",
+  "made_at": "2026-12-24T16:13:24+00:00",
+  "status": "pending",
+  "tg_message_id": 48
+ },
  "history": [
   {
    "id": "6b292c5ab3",
@@ -258,5 +288,5 @@
   }
  ],
  "tg_offset": 952987132,
- "last_slot": "2026-12-24T04:05:00+00:00"
+ "last_slot": "2026-12-24T16:05:00+00:00"
 }
