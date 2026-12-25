@@ -29,7 +29,7 @@
    "closed": "2026-12-25T08:00:54+04:00"
   },
   "2026-12-25-friday_salawat": {
-   "status": "scheduled",
+   "status": "published",
    "at": "2026-12-25T09:58:00+04:00",
    "end": "2026-12-25T11:22:00+04:00",
    "entry": "salawat_verse",
@@ -37,7 +37,10 @@
    "design": "palms-f2",
    "tries": 1,
    "retries": 0,
-   "post_id": "6b2dd06de87581e2884eb38b"
+   "post_id": "6b2dd06de87581e2884eb38b",
+   "url": "https://www.instagram.com/stories/971quran/4059736475058091288",
+   "why": "",
+   "closed": "2026-12-25T10:00:53+04:00"
   },
   "2026-12-25-evening": {
    "status": "scheduled",
