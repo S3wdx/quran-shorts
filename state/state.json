@@ -1,5 +1,35 @@
 {
- "pending": null,
+ "pending": {
+  "id": "21281b0f54",
+  "passage": "3:26-27",
+  "ref": "3:26-27",
+  "theme": "Owner of all sovereignty",
+  "title_ar": "سُورَةُ آلِ عِمۡرَانَ",
+  "title_en": "Surah Aal-i-Imraan",
+  "subtitle": "Surah Aal-i-Imraan · 3:26-27",
+  "reciter": "Hani Ar-Rifai",
+  "reciter_tag": "HaniArRifai",
+  "reciter_ar": "هاني الرفاعي",
+  "seconds": 57.6,
+  "director_ai": true,
+  "scene": "milky way night sky",
+  "director_note": "The vastness of Earth in space perfectly reflects the theme of Allah's absolute sovereignty over the entire universe.",
+  "look": "golden",
+  "review": {
+   "ok": true,
+   "problem": "",
+   "summary": "A beautiful, calm night sky with the Milky Way."
+  },
+  "pexels_id": "pb-55990",
+  "pexels_page": "https://pixabay.com/videos/id-55990/",
+  "source": "Pixabay",
+  "caption": "قُلِ ٱللَّهُمَّ مَٰلِكَ ٱلْمُلْكِ تُؤْتِى ٱلْمُلْكَ مَن تَشَآءُ وَتَنزِعُ ٱلْمُلْكَ مِمَّن تَشَآءُ وَتُعِزُّ مَن تَشَآءُ وَتُذِلُّ مَن تَشَآءُ ۖ بِيَدِكَ ٱلْخَيْرُ ۖ إِنَّكَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌۭ ﴿٢٦﴾ تُولِجُ ٱلَّيْلَ فِى ٱلنَّهَارِ وَتُولِجُ ٱلنَّهَارَ فِى ٱلَّيْلِ ۖ وَتُخْرِجُ ٱلْحَىَّ مِنَ ٱلْمَيِّتِ وَتُخْرِجُ ٱلْمَيِّتَ مِنَ ٱلْحَىِّ ۖ وَتَرْزُقُ مَن تَشَآءُ بِغَيْرِ حِسَابٍۢ ﴿٢٧﴾\n\n[سُورَةُ آلِ عِمۡرَانَ - الآيات ٢٦-٢٧]\n\n🎙 بصوت القارئ هاني الرفاعي\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_ال_عمران #هاني_الرفاعي #Quran",
+  "cover_ms": 2500,
+  "video_url": "https://media.zernio.com/temp/1798215274919_db007902ee23076e_quran_21281b0f54.mp4",
+  "made_at": "2026-12-25T16:14:37+00:00",
+  "status": "pending",
+  "tg_message_id": 58
+ },
  "history": [
   {
    "id": "6b292c5ab3",
@@ -322,5 +352,5 @@
   }
  ],
  "tg_offset": 952987134,
- "last_slot": "2026-12-25T04:05:00+00:00"
+ "last_slot": "2026-12-25T16:05:00+00:00"
 }
