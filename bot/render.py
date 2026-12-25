@@ -43,6 +43,18 @@ def ar_digits(n):
     return "".join("٠١٢٣٤٥٦٧٨٩"[int(c)] for c in str(n))
 
 
+# The Quran text source writes the Mushaf's two special kinds of tanween as "tanween + small meem". This font has the
+# real shapes and would otherwise draw a meem that the printed Mushaf does not have. Drawing only: the text itself stays.
+TANWEEN = [("\u064B\u06ED", "\u08F0"), ("\u064C\u06ED", "\u08F1"), ("\u064D\u06E2", "\u08F2"),   # open tanween
+           ("\u064B\u06E2", "\u064E\u06E2"), ("\u064C\u06E2", "\u064F\u06E2"), ("\u064D\u06ED", "\u0650\u06ED")]  # before ب
+
+
+def mushaf_marks(text):
+    for stored, drawn in TANWEEN:
+        text = text.replace(stored, drawn)
+    return text
+
+
 def wrap(text, f, maxw, **kw):
     lines, cur = [], ""
     for w in text.split():
@@ -117,6 +129,7 @@ def static_card(title_ar, subtitle, reciter, accent):
 def ar_pages(text, n):
     """Split a verse into pages of at most MAX_AR_LINES lines, picking the biggest size that looks good."""
     marker = f" \u06DD{ar_digits(n)}" if n else ""
+    text = mushaf_marks(text)
     maxw = AR_BOX[2] - AR_BOX[0]
     for size in (86, 78, 70):
         f = font(FONT_AR, size, True)
