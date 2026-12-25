@@ -6,6 +6,7 @@ or no answer at all, falls back to the default time from the config files.
 import datetime as dt
 import json
 import random
+import re
 
 from . import base as b, hijri as hj, prayer
 
@@ -114,16 +115,39 @@ def ask_ai(day, h, items, times, brain):
          "Answer by calling the plan tool with every story."},
         {"role": "user", "content": json.dumps(facts, ensure_ascii=False)}]
     for _ in range(2):
-        msg = brain.chat(messages, [tool], max_tokens=1200)
-        for call in msg.get("tool_calls") or []:
-            if call.get("function", {}).get("name") == "plan":
-                got = director.parse_args(call).get("stories")
-                if isinstance(got, str):
-                    got = json.loads(got)
-                return {str(s["id"]): (str(s["time"]), " ".join(str(s.get("reason", "")).split())[:160]) for s in got}
-        messages += [{"role": "assistant", "content": msg.get("content") or ""},
+        # the model thinks before it answers, and its thinking counts towards max_tokens
+        msg = brain.chat(messages, [tool], max_tokens=6000)
+        got = read_answer(msg)
+        if got:
+            return got
+        print("the AI answered without a plan:", str(msg)[:400])
+        messages += [{"role": "assistant", "content": msg.get("content") or "(no answer)"},
                      {"role": "user", "content": "Please answer by calling the plan tool."}]
     raise RuntimeError("the AI gave no plan")
+
+
+def read_answer(msg):
+    """The plan from a tool call, or from JSON written as plain text. → {id: (HH:MM, reason)}"""
+    import director
+    found = [director.parse_args(call) for call in msg.get("tool_calls") or []]
+    text = re.search(r"\{.*\}", str(msg.get("content") or ""), re.S)
+    if text:
+        try:
+            found.append(json.loads(text[0]))
+        except ValueError:
+            pass
+    for args in found:
+        rows = args.get("stories") if isinstance(args, dict) else None
+        if isinstance(rows, str):
+            try:
+                rows = json.loads(rows)
+            except ValueError:
+                continue
+        out = {str(r["id"]): (str(r["time"]), " ".join(str(r.get("reason", "")).split())[:160])
+               for r in rows or [] if isinstance(r, dict) and "id" in r and "time" in r}
+        if out:
+            return out
+    return {}
 
 
 def set_times(day, h, items, times, cfg, brain=None, planned=(), now=None):

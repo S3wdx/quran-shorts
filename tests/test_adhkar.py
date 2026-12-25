@@ -76,6 +76,15 @@ class Planning(unittest.TestCase):
             s = {x["id"]: x["time"] for x in plan(day, FakeBrain(bad))["stories"]}
             self.assertEqual(s, {"morning": "04:29", "evening": "16:14", "sleep": "22:12"})
 
+    def test_ai_answers_in_other_shapes(self):
+        rows = [{"id": "morning", "time": "04:50", "reason": "x"}]
+        for msg in ({"content": "Here: " + json.dumps({"stories": rows})},
+                    {"tool_calls": [{"function": {"name": "plan", "arguments": {"stories": json.dumps(rows)}}}]}):
+            self.assertEqual(planner.read_answer(msg), {"morning": ("04:50", "x")})
+        for msg in ({}, {"content": None}, {"content": "{broken"}, {"content": "{}"}, {"tool_calls": [{}]},
+                    {"content": '{"stories": ["a"]}'}):
+            self.assertEqual(planner.read_answer(msg), {})
+
     def test_an_hour_between_stories_after_ai_moves(self):
         p = plan(D(2026, 12, 25), FakeBrain({"morning": "06:50", "friday_kahf": "07:00", "friday_salawat": "07:10"}))
         at = [dt.datetime.fromisoformat(s["at"]) for s in p["stories"]]
