@@ -350,7 +350,8 @@ class Files(unittest.TestCase):
         self.assertEqual(len(ids), len(b.entries()))
         tags = {t for e in b.entries() for t in e["for"]}
         for id in [*CFG["daily"], *[o["id"] for o in b.c.load_json("occasions.json")]]:
-            self.assertIn(id, tags)
+            if id != "arafah":      # no agreed text yet: the robot skips it and says so
+                self.assertIn(id, tags)
             planner.look_of(id, CFG)
         for e in b.entries():
             self.assertTrue(e["source"] and e["ref"] and (e.get("text") or e.get("verses")), e["id"])
