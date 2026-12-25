@@ -15,7 +15,7 @@
    "closed": "2026-12-25T06:20:53+04:00"
   },
   "2026-12-25-friday_kahf": {
-   "status": "scheduled",
+   "status": "published",
    "at": "2026-12-25T07:58:00+04:00",
    "end": "2026-12-25T11:22:00+04:00",
    "entry": "clip_18_9_12_Alafasy",
@@ -23,7 +23,10 @@
    "design": "pattern-f1",
    "tries": 1,
    "retries": 0,
-   "post_id": "6b2dd0696d4768370bbd83d6"
+   "post_id": "6b2dd0696d4768370bbd83d6",
+   "url": "https://www.instagram.com/stories/971quran/4059676138594081640",
+   "why": "",
+   "closed": "2026-12-25T08:00:54+04:00"
   },
   "2026-12-25-friday_salawat": {
    "status": "scheduled",
