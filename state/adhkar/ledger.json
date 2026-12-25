@@ -43,7 +43,7 @@
    "closed": "2026-12-25T10:00:53+04:00"
   },
   "2026-12-25-evening": {
-   "status": "scheduled",
+   "status": "published",
    "at": "2026-12-25T15:48:00+04:00",
    "end": "2026-12-25T17:40:00+04:00",
    "entry": "afiyah",
@@ -51,7 +51,10 @@
    "design": "mount-e2",
    "tries": 1,
    "retries": 0,
-   "post_id": "6b2dd078bf6afb30cf7594db"
+   "post_id": "6b2dd078bf6afb30cf7594db",
+   "url": "https://www.instagram.com/stories/971quran/4059912671670550399",
+   "why": "",
+   "closed": "2026-12-25T15:50:50+04:00"
   },
   "2026-12-25-sleep": {
    "status": "scheduled",
