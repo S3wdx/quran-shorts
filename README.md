@@ -123,6 +123,31 @@ every 10 minutes instead. The check also makes the 08:05 and 20:05 videos if Git
 | Only Instagram, or only TikTok | Settings → Secrets and variables → Actions → **Variables** → add `POST_PLATFORMS` = `instagram` |
 | Maximum length (seconds) | same place, variable `MAX_SECONDS` (default 100) |
 
+## Adhkar Stories (Instagram)
+
+A second, separate robot posts silent reminder Stories to Instagram only: morning, evening and sleep adhkar every day,
+two reminders on Friday (one is a short al-Kahf recitation), and Islamic occasions. It never touches the Quran videos.
+
+**It is off until `"live": true` is set in `data/adhkar_config.json`.**
+
+| File | What it holds |
+|---|---|
+| `data/adhkar_config.json` | on/off, city, default times and time limits |
+| `data/adhkar.json` | the texts, their sources, and which are approved (an edited text loses its approval) |
+| `data/occasions.json` | each occasion: on/off, when, time limits, design |
+| `data/hijri.json` | the first day of each Hijri month; months under `month_starts` are confirmed |
+| `data/prayer_times_dubai.json` | official Dubai times until the end of 2027; after that AlAdhan is used, then a calculation |
+| `state/adhkar/plans/` | every day's plan with the reason for each time |
+| `state/adhkar/ledger.json` | the result of every Story |
+
+- Every day after midnight the AI may suggest times, and code checks them. Texts are only ever read from the file.
+- Ramadan, the two Eids, Dhul Hijjah and Ashura are posted only when their month is confirmed. The bot asks on Telegram.
+- **Actions > Adhkar tools > Run workflow**: confirm a Hijri month, approve texts, do a dry run, or post one test Story.
+- With more than one Instagram account in Zernio, set the repository variable `ADHKAR_IG_USERNAME`.
+- For a new city, change `place` in the config. The official table is for Dubai only, so other cities use AlAdhan; the
+  minutes in `adjust_minutes` were measured for Dubai, so set them to 0.
+- Tests: `python -m unittest discover tests` (they use no internet and post nothing).
+
 ## Good to know
 
 - The repository is public, so GitHub Actions minutes are free and unlimited. Your keys stay hidden: secrets
@@ -133,5 +158,8 @@ every 10 minutes instead. The check also makes the 08:05 and 20:05 videos if Git
 - TikTok must allow posting from Zernio. If the TikTok post fails with a privacy error, add a variable
   `TIKTOK_PRIVACY` = `SELF_ONLY` to test privately first.
 - `state/state.json` is the bot's memory (what's waiting, what was used). The bot updates it by itself.
+
+Quran text of the adhkar Stories: Tanzil Project (https://tanzil.net), Uthmani text, CC BY 3.0, unchanged. Hadith texts: the source
+and number are on every picture.
 
 Fonts: Amiri and Amiri Quran by Khaled Hosny, SIL Open Font License.

@@ -1,0 +1,56 @@
+name: Adhkar Stories
+
+# Plans the day shortly after midnight (UAE), hands the Stories to Zernio with their times, then checks them.
+# Does nothing while "live" is false in data/adhkar_config.json.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: adhkar
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  round:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Is it switched on?
+        id: switch
+        run: echo "live=$(jq -r .live data/adhkar_config.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.switch.outputs.live == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install Python packages
+        if: steps.switch.outputs.live == 'true'
+        run: pip install -q -r requirements.txt -r requirements-adhkar.txt
+      - name: Plan, post and check
+        if: steps.switch.outputs.live == 'true'
+        working-directory: bot
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ADHKAR_IG_USERNAME: ${{ vars.ADHKAR_IG_USERNAME }}
+        run: python -m adhkar tick
+      - name: Save the plan and the results
+        if: always() && steps.switch.outputs.live == 'true'
+        run: bash .github/save-adhkar.sh state/adhkar
+      - name: Say so when a round breaks
+        if: failure() && steps.switch.outputs.live == 'true'
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          curl -s -o /dev/null "https://api.telegram.org/bot$TOKEN/sendMessage" \
+            --data-urlencode "chat_id=$CHAT" --data-urlencode "text=⚠️ An adhkar round stopped with an error: $RUN"

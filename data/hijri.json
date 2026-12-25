@@ -1,0 +1,23 @@
+{
+ "help": "Official first days of Hijri months, as announced in the UAE. Add one line per month: \"1448-09\": \"2027-02-08\". A month listed here is CONFIRMED. Months that are not listed are calculated, and big occasions in them are not posted.",
+ "month_starts": {
+  "1448-07": "2026-12-10"
+ },
+ "expected_help": "First days printed in the authority's calendar (awqaf.gov.ae) before any moon sighting. Only a forecast: never treated as confirmed.",
+ "expected_starts": {
+  "1448-07": "2026-12-10",
+  "1448-08": "2027-01-09",
+  "1448-09": "2027-02-08",
+  "1448-10": "2027-03-10",
+  "1448-11": "2027-04-08",
+  "1448-12": "2027-05-07",
+  "1449-01": "2027-06-06",
+  "1449-02": "2027-07-05",
+  "1449-03": "2027-08-04",
+  "1449-04": "2027-09-02",
+  "1449-05": "2027-10-01",
+  "1449-06": "2027-10-31",
+  "1449-07": "2027-11-29",
+  "1449-08": "2027-12-30"
+ }
+}

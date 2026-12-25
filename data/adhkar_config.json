@@ -1,0 +1,24 @@
+{
+ "live": false,
+ "place": {"city": "Dubai", "latitude": 25.2048, "longitude": 55.2708, "timezone": "Asia/Dubai"},
+ "prayer": {
+  "aladhan_method": 16,
+  "official_table": "prayer_times_dubai.json",
+  "adjust_minutes": {
+   "aladhan": {"sunrise": -4, "asr": 1},
+   "local": {"asr": -2}
+  },
+  "max_difference_minutes": 12
+ },
+ "daily": {
+  "morning": {"on": true, "title": "أَذْكَارُ الصَّبَاحِ", "default": "fajr+30", "window": ["fajr", "sunrise"], "look": "morning"},
+  "evening": {"on": true, "title": "أَذْكَارُ الْمَسَاءِ", "default": "asr+30", "window": ["asr", "maghrib"], "look": "evening"},
+  "sleep": {"on": true, "title": "أَذْكَارُ النَّوْمِ", "default": "isha+90", "window": ["isha", "midnight"], "look": "night"}
+ },
+ "min_gap_minutes": 60,
+ "ai_planner": true,
+ "picture_max_words": 16,
+ "silent_video_seconds": 15,
+ "clip_max_seconds": 58,
+ "max_retries": 2
+}
