@@ -128,7 +128,8 @@ every 10 minutes instead. The check also makes the 08:05 and 20:05 videos if Git
 A second, separate robot posts silent reminder Stories to Instagram only: morning, evening and sleep adhkar every day,
 two reminders on Friday (one is a short al-Kahf recitation), and Islamic occasions. It never touches the Quran videos.
 
-**It is off until `"live": true` is set in `data/adhkar_config.json`.**
+**On and off:** Actions > Adhkar tools > Run workflow > *turn ON* or *turn OFF* > Run workflow. Turning it off also
+cancels today's Stories that are already waiting in Zernio. The switch is `"live"` in `data/adhkar_config.json`.
 
 | File | What it holds |
 |---|---|
@@ -142,7 +143,7 @@ two reminders on Friday (one is a short al-Kahf recitation), and Islamic occasio
 
 - Every day after midnight the AI may suggest times, and code checks them. Texts are only ever read from the file.
 - Ramadan, the two Eids, Dhul Hijjah and Ashura are posted only when their month is confirmed. The bot asks on Telegram.
-- **Actions > Adhkar tools > Run workflow**: confirm a Hijri month, approve texts, do a dry run, or post one test Story.
+- **Actions > Adhkar tools > Run workflow**: turn the robot on or off, confirm a Hijri month, approve texts, do a dry run, or post one test Story.
 - With more than one Instagram account in Zernio, set the repository variable `ADHKAR_IG_USERNAME`.
 - For a new city, change `place` in the config. The official table is for Dubai only, so other cities use AlAdhan; the
   minutes in `adjust_minutes` were measured for Dubai, so set them to 0.

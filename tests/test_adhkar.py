@@ -242,6 +242,33 @@ class Rounds(unittest.TestCase):
         self.tick("00:10")
         self.assertEqual((self.z.created, b.PLANS.exists()), ([], False))
 
+    def test_switching_off_cancels_what_is_waiting_and_on_brings_it_back(self):
+        self.tick("00:10")
+        self.z.set("morning", status="published")
+        self.tick("04:40")
+        self.config["live"] = False
+        self.assertEqual(daily.cancel_waiting(), 0)          # the OFF button
+        self.assertEqual(len(self.z.deleted), 2)
+        posts = self.tick("05:00")                           # the next round writes it down
+        self.assertEqual({k[11:]: p["status"] for k, p in posts.items()},
+                         {"morning": "published", "evening": "cancelled", "sleep": "cancelled"})
+        self.tick("06:00")
+        self.assertEqual((len(self.z.posts), self.told), (1, []))
+        self.config["live"] = True
+        posts = self.tick("17:00")                           # on again: evening and sleep still have time
+        self.assertEqual({k[11:]: p["status"] for k, p in posts.items()},
+                         {"morning": "published", "evening": "scheduled", "sleep": "scheduled"})
+        self.assertEqual(self.names().count("morning"), 1)
+
+    def test_switching_off_while_zernio_is_down(self):
+        self.tick("00:10")
+        self.config["live"], self.z.down = False, True
+        self.assertEqual(daily.cancel_waiting(), 3)
+        self.tick("00:25")
+        self.z.down = False
+        self.tick("00:40")
+        self.assertEqual(len(self.z.posts), 0)
+
     def test_never_twice_even_after_a_restart(self):
         self.tick("00:10")
         self.tick("00:25")

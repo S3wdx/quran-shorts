@@ -8,6 +8,8 @@ on:
         type: choice
         options:
           - dry run
+          - turn OFF
+          - turn ON
           - confirm Hijri month
           - approve texts
           - un-approve texts
@@ -63,6 +65,8 @@ jobs:
           read -ra ids <<< "$TEXTS"
           case "$ACTION" in
             "dry run") python -m adhkar dry-run --ai --all-texts --date "${DAY:-$(TZ=Asia/Dubai date +%F)}" ;;
+            "turn OFF") python -m adhkar switch off ;;
+            "turn ON") python -m adhkar switch on ;;
             "confirm Hijri month") python -m adhkar confirm-hijri "$MONTH" "$DAY" ;;
             "approve texts") python -m adhkar approve "${ids[@]}" ;;
             "un-approve texts") python -m adhkar unapprove "${ids[@]}" ;;
@@ -71,8 +75,8 @@ jobs:
               python -m adhkar test-post "${ids[0]}" --yes ;;
           esac
       - name: Save changes
-        if: contains(fromJSON('["confirm Hijri month", "approve texts", "un-approve texts"]'), inputs.action)
-        run: bash .github/save-adhkar.sh data/hijri.json data/adhkar.json
+        if: contains(fromJSON('["turn OFF", "turn ON", "confirm Hijri month", "approve texts", "un-approve texts"]'), inputs.action)
+        run: bash .github/save-adhkar.sh data/hijri.json data/adhkar.json data/adhkar_config.json
       - uses: actions/upload-artifact@v4
         if: inputs.action == 'dry run'
         with:

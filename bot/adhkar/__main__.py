@@ -5,11 +5,13 @@
   compare --from .. --to ..         prayer times: official table, AlAdhan, local calculation
   approve all | id id ...           mark texts as approved        (unapprove: the opposite)
   confirm-hijri 1448-09 2027-02-08  record the official first day of a Hijri month
+  switch on | off                   start or stop the robot; off also cancels Stories already waiting in Zernio
   test-post <text id> --yes         post ONE real Story now
 """
 import argparse
 import datetime as dt
 import os
+import re
 import sys
 
 from . import base as b, hijri as hj, planner, prayer
@@ -90,6 +92,25 @@ def confirm_hijri(a):
     print(f"1 {hj.MONTHS[m - 1]} {y} = {day:%A %d %B %Y}")
 
 
+def switch(a):
+    from . import daily
+    path, on = b.DATA / "adhkar_config.json", a.to == "on"
+    text = path.read_text(encoding="utf-8")
+    new, n = re.subn(r'("live":\s*)(true|false)', lambda m: m[1] + ("true" if on else "false"), text, count=1)
+    if n != 1:
+        raise SystemExit('data/adhkar_config.json has no "live" setting')
+    path.write_text(new, encoding="utf-8")
+    if on:
+        message = "🟢 Adhkar Stories are ON. The first ones are planned within about 15 to 30 minutes."
+    else:
+        left = daily.cancel_waiting()
+        message = "🔴 Adhkar Stories are OFF." + (
+            f" {left} waiting Stories could not be cancelled yet; the robot tries again within about 15 to 30 minutes, "
+            "or delete them on zernio.com." if left else " Nothing is left waiting.")
+    print(message)
+    b.c.tg_safe(message)
+
+
 def test_post(a):
     from . import render, zernio
     if not a.yes:
@@ -143,6 +164,7 @@ def main():
     h = s.add_parser("confirm-hijri")
     h.add_argument("month")
     h.add_argument("date")
+    s.add_parser("switch").add_argument("to", choices=["on", "off"])
     t = s.add_parser("test-post")
     t.add_argument("id")
     t.add_argument("--yes", action="store_true")
@@ -153,7 +175,7 @@ def main():
         daily.tick(brain=brain(cfg) if cfg["live"] else None)
     else:
         {"dry-run": dry_run, "compare": compare, "approve": approve, "unapprove": lambda x: approve(x, False),
-         "confirm-hijri": confirm_hijri, "test-post": test_post}[a.cmd](a)
+         "confirm-hijri": confirm_hijri, "switch": switch, "test-post": test_post}[a.cmd](a)
 
 
 if __name__ == "__main__":

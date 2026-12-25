@@ -170,15 +170,61 @@ def follow(key, rec, ledger, now, cfg, wanted):
     return None
 
 
+# ---------- on and off ----------
+OFF = "the robot was switched off"
+
+
+def cancel_waiting():
+    """Stop every Story still waiting in Zernio. → how many could not be stopped (the next round tries again)."""
+    left = 0
+    for key, rec in b.load_ledger()["posts"].items():
+        if rec["status"] == "scheduled":
+            try:
+                zernio.delete(rec["post_id"])
+            except Exception as e:
+                left += 1
+                print(f"{key}: could not be stopped yet: {e}")
+    return left
+
+
+def close_down(now):
+    """A round while switched off: stop what is still open and write it down."""
+    ledger = b.load_ledger()
+    for key, rec in ledger["posts"].items():
+        try:
+            if rec["status"] == "planned":
+                finish(key, rec, "cancelled", ledger, now, OFF, notify=False)
+            elif rec["status"] == "scheduled":
+                if zernio.delete(rec["post_id"]):
+                    finish(key, rec, "cancelled", ledger, now, OFF, notify=False)
+                else:
+                    follow(key, rec, ledger, now, b.config(), True)
+        except Exception as e:
+            print(f"{key}: could not be stopped yet: {e}")
+    b.save_ledger(ledger)
+
+
+def reopen(ledger, now):
+    """Switched on again on the same day: what was stopped and still has time is planned again."""
+    for key, rec in ledger["posts"].items():
+        if rec["status"] == "cancelled" and rec.get("why") == OFF and key[:10] == now.date().isoformat() \
+                and now + SOON < when(rec, "end"):
+            rec.update(status="planned", why="", retries=0)
+            rec.pop("post_id", None)
+
+
 # ---------- one round ----------
 def tick(now=None, brain=None):
     from . import render
     cfg = b.config()
     if not cfg["live"]:
         print("The adhkar Stories are switched off (\"live\": false in data/adhkar_config.json).")
+        if any(p["status"] in OPEN for p in b.load_ledger()["posts"].values()):
+            close_down(now or dt.datetime.now(b.tz(cfg)).replace(microsecond=0))
         return
     now = now or dt.datetime.now(b.tz(cfg)).replace(microsecond=0)
     ledger, items = b.load_ledger(), b.entries()
+    reopen(ledger, now)
     studio, opened = None, []
 
     def page():
