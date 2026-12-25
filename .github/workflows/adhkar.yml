@@ -3,6 +3,11 @@ name: Adhkar Stories
 # Plans the day shortly after midnight (UAE), hands the Stories to Zernio with their times, then checks them.
 # Does nothing while "live" is false in data/adhkar_config.json.
 on:
+  # GitHub's own timer often runs hours late. "Check approval" is started every 10 minutes by the outside timer
+  # (README, "A reliable timer"), so this follows each of its runs. The schedule below is only a backup.
+  workflow_run:
+    workflows: ["Check approval"]
+    types: [completed]
   schedule:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:

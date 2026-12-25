@@ -144,6 +144,8 @@ cancels today's Stories that are already waiting in Zernio. The switch is `"live
 - Every day after midnight the AI may suggest times, and code checks them. Texts are only ever read from the file.
 - Ramadan, the two Eids, Dhul Hijjah and Ashura are posted only when their month is confirmed. The bot asks on Telegram.
 - **Actions > Adhkar tools > Run workflow**: turn the robot on or off, confirm a Hijri month, approve texts, do a dry run, or post one test Story.
+- It runs after every "Check approval" run, so it uses the same outside timer (step 6 above). If that timer stops, the
+  Stories can be late or missed.
 - With more than one Instagram account in Zernio, set the repository variable `ADHKAR_IG_USERNAME`.
 - For a new city, change `place` in the config. The official table is for Dubai only, so other cities use AlAdhan; the
   minutes in `adjust_minutes` were measured for Dubai, so set them to 0.
