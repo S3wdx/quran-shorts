@@ -1,0 +1,15 @@
+[
+ {"id": "friday_kahf", "on": true, "title": "سُورَةُ الْكَهْفِ", "label": "تذكير يوم الجمعة", "when": {"weekday": "friday"}, "default": "sunrise+60", "window": ["sunrise", "dhuhr-60"], "look": "friday", "clip": "friday_kahf_clip"},
+ {"id": "friday_salawat", "on": true, "title": "الصَّلَاةُ عَلَى النَّبِيِّ ﷺ", "label": "تذكير يوم الجمعة", "when": {"weekday": "friday"}, "default": "sunrise+180", "window": ["sunrise", "dhuhr-60"], "look": "friday"},
+ {"id": "fast_monday", "on": true, "title": "صِيَامُ الِاثْنَيْنِ", "label": "غدًا الاثنين", "when": {"weekday": "sunday"}, "fasting_tomorrow": true, "default": "maghrib+30", "window": ["maghrib", "isha+30"], "look": "evening"},
+ {"id": "fast_thursday", "on": true, "title": "صِيَامُ الْخَمِيسِ", "label": "غدًا الخميس", "when": {"weekday": "wednesday"}, "fasting_tomorrow": true, "default": "maghrib+30", "window": ["maghrib", "isha+30"], "look": "evening"},
+ {"id": "white_days", "on": true, "title": "صِيَامُ الْأَيَّامِ الْبِيضِ", "label": "تبدأ غدًا", "when": {"hijri_days": [12], "not_months": [9, 12]}, "fasting_tomorrow": true, "default": "maghrib+30", "window": ["maghrib", "isha+30"], "look": "night"},
+ {"id": "ramadan_start", "on": true, "title": "رَمَضَانُ مُبَارَكٌ", "label": "أول أيام رمضان", "when": {"hijri_month": 9, "hijri_days": [1]}, "must_confirm": true, "default": "sunrise+120", "window": ["sunrise", "asr"], "look": "ramadan"},
+ {"id": "last_ten", "on": true, "title": "الْعَشْرُ الْأَوَاخِرُ", "label": "من رمضان", "when": {"hijri_month": 9, "hijri_days": [20, 21, 22, 23, 24, 25, 26, 27, 28, 29]}, "must_confirm": true, "default": "maghrib+30", "window": ["maghrib", "isha+30"], "look": "ramadan"},
+ {"id": "dhul_hijjah", "on": true, "title": "عَشْرُ ذِي الْحِجَّةِ", "label": "أيام مباركة", "when": {"hijri_month": 12, "hijri_days": [1, 2, 3, 4, 5, 6, 7]}, "must_confirm": true, "default": "sunrise+120", "window": ["sunrise", "asr"], "look": "hajj"},
+ {"id": "arafah_eve", "on": true, "title": "صِيَامُ يَوْمِ عَرَفَةَ", "label": "غدًا لغير الحاج", "when": {"hijri_month": 12, "hijri_days": [8]}, "must_confirm": true, "default": "maghrib+30", "window": ["maghrib", "isha+30"], "look": "hajj"},
+ {"id": "arafah", "on": true, "title": "يَوْمُ عَرَفَةَ", "label": "التاسع من ذي الحجة", "when": {"hijri_month": 12, "hijri_days": [9]}, "must_confirm": true, "default": "sunrise+120", "window": ["sunrise", "asr"], "look": "hajj"},
+ {"id": "ashura", "on": true, "title": "صِيَامُ عَاشُورَاءَ", "label": "غدًا عاشوراء", "when": {"hijri_month": 1, "hijri_days": [9]}, "must_confirm": true, "default": "maghrib+30", "window": ["maghrib", "isha+30"], "look": "night"},
+ {"id": "eid_fitr", "on": true, "title": "عِيدُ فِطْرٍ مُبَارَكٌ", "label": "تقبل الله منا ومنكم", "when": {"hijri_month": 10, "hijri_days": [1]}, "must_confirm": true, "default": "sunrise+45", "window": ["sunrise", "dhuhr"], "look": "eid"},
+ {"id": "eid_adha", "on": true, "title": "عِيدُ أَضْحَى مُبَارَكٌ", "label": "تقبل الله منا ومنكم", "when": {"hijri_month": 12, "hijri_days": [10]}, "must_confirm": true, "default": "sunrise+45", "window": ["sunrise", "dhuhr"], "look": "eid"}
+]

@@ -1,0 +1,85 @@
+name: Adhkar tools
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "What to do"
+        type: choice
+        options:
+          - dry run
+          - turn OFF
+          - turn ON
+          - confirm Hijri month
+          - approve texts
+          - un-approve texts
+          - post one real test Story
+        default: dry run
+      date:
+        description: "Date like 2027-02-08 (dry run: the day to plan; Hijri: the first day of the month)"
+        required: false
+      hijri_month:
+        description: "Hijri month like 1448-09 (only to confirm a month)"
+        required: false
+      texts:
+        description: "Text ids from data/adhkar.json with spaces between them, or: all"
+        required: false
+      really_post:
+        description: "Test Story only: yes, post it on Instagram now"
+        type: boolean
+        default: false
+
+concurrency:
+  group: adhkar-tools
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  tool:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt -r requirements-adhkar.txt
+      - name: Do it
+        working-directory: bot
+        env:
+          ACTION: ${{ inputs.action }}
+          DAY: ${{ inputs.date }}
+          MONTH: ${{ inputs.hijri_month }}
+          TEXTS: ${{ inputs.texts }}
+          REALLY: ${{ inputs.really_post }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ADHKAR_IG_USERNAME: ${{ vars.ADHKAR_IG_USERNAME }}
+        run: |
+          read -ra ids <<< "$TEXTS"
+          case "$ACTION" in
+            "dry run") python -m adhkar dry-run --ai --all-texts --date "${DAY:-$(TZ=Asia/Dubai date +%F)}" ;;
+            "turn OFF") python -m adhkar switch off ;;
+            "turn ON") python -m adhkar switch on ;;
+            "confirm Hijri month") python -m adhkar confirm-hijri "$MONTH" "$DAY" ;;
+            "approve texts") python -m adhkar approve "${ids[@]}" ;;
+            "un-approve texts") python -m adhkar unapprove "${ids[@]}" ;;
+            "post one real test Story")
+              if [ "$REALLY" != "true" ]; then echo "Tick the box to post a real Story."; exit 1; fi
+              python -m adhkar test-post "${ids[0]}" --yes ;;
+          esac
+      - name: Save changes
+        if: contains(fromJSON('["turn OFF", "turn ON", "confirm Hijri month", "approve texts", "un-approve texts"]'), inputs.action)
+        run: bash .github/save-adhkar.sh data/hijri.json data/adhkar.json data/adhkar_config.json
+      - uses: actions/upload-artifact@v4
+        if: inputs.action == 'dry run'
+        with:
+          name: adhkar-dry-run
+          path: work/adhkar-dry-run
+          retention-days: 7
