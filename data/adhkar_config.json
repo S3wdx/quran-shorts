@@ -1,5 +1,5 @@
 {
- "live": false,
+ "live": true,
  "place": {"city": "Dubai", "latitude": 25.2048, "longitude": 55.2708, "timezone": "Asia/Dubai"},
  "prayer": {
   "aladhan_method": 16,
