@@ -1,0 +1,104 @@
+{
+ "date": "2026-12-25",
+ "weekday": "Friday",
+ "hijri": "16 Rajab 1448",
+ "city": "Dubai",
+ "prayer_times": {
+  "fajr": "05:39",
+  "sunrise": "06:58",
+  "dhuhr": "12:22",
+  "asr": "15:18",
+  "maghrib": "17:40",
+  "isha": "18:59"
+ },
+ "prayer_source": "official UAE table",
+ "planner": "AI plan checked by code",
+ "stories": [
+  {
+   "id": "morning",
+   "time": "06:13",
+   "reason": "as soon as possible: planned after its usual time",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-25T05:39:00+04:00",
+    "2026-12-25T06:58:00+04:00"
+   ],
+   "at": "2026-12-25T06:13:06+04:00",
+   "title": "أَذْكَارُ الصَّبَاحِ",
+   "label": "",
+   "entry": "bismillah_la_yadurr",
+   "scene": "mosque",
+   "colours": "m4",
+   "seed": 589109
+  },
+  {
+   "id": "friday_kahf",
+   "time": "07:58",
+   "reason": "Usual Friday morning time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-25T06:58:00+04:00",
+    "2026-12-25T11:22:00+04:00"
+   ],
+   "at": "2026-12-25T07:58:00+04:00",
+   "title": "سُورَةُ الْكَهْفِ",
+   "label": "تذكير يوم الجمعة",
+   "entry": "clip_18_9_12_Alafasy",
+   "scene": "pattern",
+   "colours": "f1",
+   "seed": 432336
+  },
+  {
+   "id": "friday_salawat",
+   "time": "09:58",
+   "reason": "Usual Friday morning time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-25T06:58:00+04:00",
+    "2026-12-25T11:22:00+04:00"
+   ],
+   "at": "2026-12-25T09:58:00+04:00",
+   "title": "الصَّلَاةُ عَلَى النَّبِيِّ ﷺ",
+   "label": "تذكير يوم الجمعة",
+   "entry": "salawat_verse",
+   "scene": "palms",
+   "colours": "f2",
+   "seed": 449463
+  },
+  {
+   "id": "evening",
+   "time": "15:48",
+   "reason": "Usual afternoon/evening time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-25T15:18:00+04:00",
+    "2026-12-25T17:40:00+04:00"
+   ],
+   "at": "2026-12-25T15:48:00+04:00",
+   "title": "أَذْكَارُ الْمَسَاءِ",
+   "label": "",
+   "entry": "afiyah",
+   "scene": "mount",
+   "colours": "e2",
+   "seed": 459555
+  },
+  {
+   "id": "sleep",
+   "time": "20:29",
+   "reason": "Usual bedtime time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-25T18:59:00+04:00",
+    "2026-12-26T00:00:00+04:00"
+   ],
+   "at": "2026-12-25T20:29:00+04:00",
+   "title": "أَذْكَارُ النَّوْمِ",
+   "label": "",
+   "entry": "sleep_wadatu",
+   "scene": "clouds",
+   "colours": "n3",
+   "seed": 708939
+  }
+ ],
+ "skipped": []
+}

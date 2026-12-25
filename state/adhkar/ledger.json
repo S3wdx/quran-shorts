@@ -1,0 +1,60 @@
+{
+ "posts": {
+  "2026-12-25-morning": {
+   "status": "scheduled",
+   "at": "2026-12-25T06:13:06+04:00",
+   "end": "2026-12-25T06:58:00+04:00",
+   "entry": "bismillah_la_yadurr",
+   "scene": "mosque",
+   "design": "mosque-m4",
+   "tries": 1,
+   "retries": 0,
+   "post_id": "6b2dd033688d1c69b10ed96f"
+  },
+  "2026-12-25-friday_kahf": {
+   "status": "scheduled",
+   "at": "2026-12-25T07:58:00+04:00",
+   "end": "2026-12-25T11:22:00+04:00",
+   "entry": "clip_18_9_12_Alafasy",
+   "scene": "pattern",
+   "design": "pattern-f1",
+   "tries": 1,
+   "retries": 0,
+   "post_id": "6b2dd0696d4768370bbd83d6"
+  },
+  "2026-12-25-friday_salawat": {
+   "status": "scheduled",
+   "at": "2026-12-25T09:58:00+04:00",
+   "end": "2026-12-25T11:22:00+04:00",
+   "entry": "salawat_verse",
+   "scene": "palms",
+   "design": "palms-f2",
+   "tries": 1,
+   "retries": 0,
+   "post_id": "6b2dd06de87581e2884eb38b"
+  },
+  "2026-12-25-evening": {
+   "status": "scheduled",
+   "at": "2026-12-25T15:48:00+04:00",
+   "end": "2026-12-25T17:40:00+04:00",
+   "entry": "afiyah",
+   "scene": "mount",
+   "design": "mount-e2",
+   "tries": 1,
+   "retries": 0,
+   "post_id": "6b2dd078bf6afb30cf7594db"
+  },
+  "2026-12-25-sleep": {
+   "status": "scheduled",
+   "at": "2026-12-25T20:29:00+04:00",
+   "end": "2026-12-26T00:00:00+04:00",
+   "entry": "sleep_wadatu",
+   "scene": "clouds",
+   "design": "clouds-n3",
+   "tries": 1,
+   "retries": 0,
+   "post_id": "6b2dd083b53eba40f9f811d1"
+  }
+ },
+ "told": {}
+}
