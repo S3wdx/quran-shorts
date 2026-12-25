@@ -1,7 +1,7 @@
 {
  "posts": {
   "2026-12-25-morning": {
-   "status": "scheduled",
+   "status": "published",
    "at": "2026-12-25T06:13:06+04:00",
    "end": "2026-12-25T06:58:00+04:00",
    "entry": "bismillah_la_yadurr",
@@ -9,7 +9,10 @@
    "design": "mosque-m4",
    "tries": 1,
    "retries": 0,
-   "post_id": "6b2dd033688d1c69b10ed96f"
+   "post_id": "6b2dd033688d1c69b10ed96f",
+   "url": "https://www.instagram.com/stories/971quran/4059623208054966185",
+   "why": "",
+   "closed": "2026-12-25T06:20:53+04:00"
   },
   "2026-12-25-friday_kahf": {
    "status": "scheduled",
