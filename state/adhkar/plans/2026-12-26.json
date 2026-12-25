@@ -1,0 +1,70 @@
+{
+ "date": "2026-12-26",
+ "weekday": "Saturday",
+ "hijri": "17 Rajab 1448",
+ "city": "Dubai",
+ "prayer_times": {
+  "fajr": "05:39",
+  "sunrise": "06:58",
+  "dhuhr": "12:22",
+  "asr": "15:18",
+  "maghrib": "17:40",
+  "isha": "18:59"
+ },
+ "prayer_source": "official UAE table",
+ "planner": "AI plan checked by code",
+ "stories": [
+  {
+   "id": "morning",
+   "time": "06:09",
+   "reason": "Keeping the usual morning time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-26T05:39:00+04:00",
+    "2026-12-26T06:58:00+04:00"
+   ],
+   "at": "2026-12-26T06:09:00+04:00",
+   "title": "أَذْكَارُ الصَّبَاحِ",
+   "label": "",
+   "entry": "subhan_100",
+   "scene": "pattern",
+   "colours": "m1",
+   "seed": 312637
+  },
+  {
+   "id": "evening",
+   "time": "15:48",
+   "reason": "Keeping the usual evening time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-26T15:18:00+04:00",
+    "2026-12-26T17:40:00+04:00"
+   ],
+   "at": "2026-12-26T15:48:00+04:00",
+   "title": "أَذْكَارُ الْمَسَاءِ",
+   "label": "",
+   "entry": "evening_bika",
+   "scene": "arch",
+   "colours": "e2",
+   "seed": 832938
+  },
+  {
+   "id": "sleep",
+   "time": "20:29",
+   "reason": "Keeping the usual sleep time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-26T18:59:00+04:00",
+    "2026-12-27T00:00:00+04:00"
+   ],
+   "at": "2026-12-26T20:29:00+04:00",
+   "title": "أَذْكَارُ النَّوْمِ",
+   "label": "",
+   "entry": "sleep_qini",
+   "scene": "palms",
+   "colours": "n2",
+   "seed": 552205
+  }
+ ],
+ "skipped": []
+}
