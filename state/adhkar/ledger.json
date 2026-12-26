@@ -85,7 +85,7 @@
    "closed": "2026-12-26T06:10:47+04:00"
   },
   "2026-12-26-evening": {
-   "status": "scheduled",
+   "status": "published",
    "at": "2026-12-26T15:48:00+04:00",
    "end": "2026-12-26T17:40:00+04:00",
    "entry": "evening_bika",
@@ -93,7 +93,10 @@
    "design": "arch-e2",
    "tries": 1,
    "retries": 0,
-   "post_id": "6b2ecbab8173cc4a1af27548"
+   "post_id": "6b2ecbab8173cc4a1af27548",
+   "url": "https://www.instagram.com/stories/971quran/4060637398169048266",
+   "why": "",
+   "closed": "2026-12-26T15:50:51+04:00"
   },
   "2026-12-26-sleep": {
    "status": "scheduled",
