@@ -1,35 +1,5 @@
 {
- "pending": {
-  "id": "0d680f8b3b",
-  "passage": "50:16-16",
-  "ref": "50:16",
-  "theme": "Closer than the jugular vein",
-  "title_ar": "سُورَةُ قٓ",
-  "title_en": "Surah Qaaf",
-  "subtitle": "Surah Qaaf · 50:16",
-  "reciter": "Nasser Al-Qatami",
-  "reciter_tag": "NasserAlQatami",
-  "reciter_ar": "ناصر القطامي",
-  "seconds": 16.7,
-  "director_ai": true,
-  "scene": "misty forest trees",
-  "director_note": "The ethereal sunbeams through the misty forest create a spiritual and intimate atmosphere that matches the theme of God's closeness to the soul.",
-  "look": "cool",
-  "review": {
-   "ok": true,
-   "problem": "",
-   "summary": "Misty forest trees in a dark, calm setting."
-  },
-  "pexels_id": "pb-382585",
-  "pexels_page": "https://pixabay.com/videos/id-382585/",
-  "source": "Pixabay",
-  "caption": "وَلَقَدْ خَلَقْنَا ٱلْإِنسَٰنَ وَنَعْلَمُ مَا تُوَسْوِسُ بِهِۦ نَفْسُهُۥ ۖ وَنَحْنُ أَقْرَبُ إِلَيْهِ مِنْ حَبْلِ ٱلْوَرِيدِ ﴿١٦﴾\n\n[سُورَةُ قٓ - الآية ١٦]\n\n🎙 بصوت القارئ ناصر القطامي\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_ق #ناصر_القطامي #Quran",
-  "cover_ms": 2500,
-  "video_url": "https://media.zernio.com/temp/1798301560891_2cff0878e8c2c6c1_quran_0d680f8b3b.mp4",
-  "made_at": "2026-12-26T16:12:43+00:00",
-  "status": "pending",
-  "tg_message_id": 66
- },
+ "pending": null,
  "history": [
   {
    "id": "6b292c5ab3",
@@ -413,8 +383,40 @@
    "status": "posted",
    "tg_message_id": 62,
    "zernio_post_id": "6b2fb62e1bdf925a3d03a147"
+  },
+  {
+   "id": "0d680f8b3b",
+   "passage": "50:16-16",
+   "ref": "50:16",
+   "theme": "Closer than the jugular vein",
+   "title_ar": "سُورَةُ قٓ",
+   "title_en": "Surah Qaaf",
+   "subtitle": "Surah Qaaf · 50:16",
+   "reciter": "Nasser Al-Qatami",
+   "reciter_tag": "NasserAlQatami",
+   "reciter_ar": "ناصر القطامي",
+   "seconds": 16.7,
+   "director_ai": true,
+   "scene": "misty forest trees",
+   "director_note": "The ethereal sunbeams through the misty forest create a spiritual and intimate atmosphere that matches the theme of God's closeness to the soul.",
+   "look": "cool",
+   "review": {
+    "ok": true,
+    "problem": "",
+    "summary": "Misty forest trees in a dark, calm setting."
+   },
+   "pexels_id": "pb-382585",
+   "pexels_page": "https://pixabay.com/videos/id-382585/",
+   "source": "Pixabay",
+   "caption": "وَلَقَدْ خَلَقْنَا ٱلْإِنسَٰنَ وَنَعْلَمُ مَا تُوَسْوِسُ بِهِۦ نَفْسُهُۥ ۖ وَنَحْنُ أَقْرَبُ إِلَيْهِ مِنْ حَبْلِ ٱلْوَرِيدِ ﴿١٦﴾\n\n[سُورَةُ قٓ - الآية ١٦]\n\n🎙 بصوت القارئ ناصر القطامي\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_ق #ناصر_القطامي #Quran",
+   "cover_ms": 2500,
+   "video_url": "https://media.zernio.com/temp/1798301560891_2cff0878e8c2c6c1_quran_0d680f8b3b.mp4",
+   "made_at": "2026-12-26T16:12:43+00:00",
+   "status": "post_problem",
+   "tg_message_id": 66,
+   "zernio_post_id": "6b2fe8c63194b0a163276b09"
   }
  ],
- "tg_offset": 952987136,
+ "tg_offset": 952987137,
  "last_slot": "2026-12-26T16:05:00+00:00"
 }
