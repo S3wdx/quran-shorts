@@ -1,0 +1,87 @@
+{
+ "date": "2026-12-27",
+ "weekday": "Sunday",
+ "hijri": "18 Rajab 1448",
+ "city": "Dubai",
+ "prayer_times": {
+  "fajr": "05:40",
+  "sunrise": "06:59",
+  "dhuhr": "12:23",
+  "asr": "15:19",
+  "maghrib": "17:41",
+  "isha": "19:00"
+ },
+ "prayer_source": "official UAE table",
+ "planner": "AI plan checked by code",
+ "stories": [
+  {
+   "id": "morning",
+   "time": "06:10",
+   "reason": "Using usual time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-27T05:40:00+04:00",
+    "2026-12-27T06:59:00+04:00"
+   ],
+   "at": "2026-12-27T06:10:00+04:00",
+   "title": "أَذْكَارُ الصَّبَاحِ",
+   "label": "",
+   "entry": "morning_bika",
+   "scene": "dunes",
+   "colours": "m4",
+   "seed": 255228
+  },
+  {
+   "id": "evening",
+   "time": "15:49",
+   "reason": "Using usual time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-27T15:19:00+04:00",
+    "2026-12-27T17:41:00+04:00"
+   ],
+   "at": "2026-12-27T15:49:00+04:00",
+   "title": "أَذْكَارُ الْمَسَاءِ",
+   "label": "",
+   "entry": "falaq",
+   "scene": "pattern",
+   "colours": "e1",
+   "seed": 320245
+  },
+  {
+   "id": "fast_monday",
+   "time": "18:11",
+   "reason": "Using usual time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-27T17:41:00+04:00",
+    "2026-12-27T19:30:00+04:00"
+   ],
+   "at": "2026-12-27T18:11:00+04:00",
+   "title": "صِيَامُ الِاثْنَيْنِ",
+   "label": "غدًا الاثنين",
+   "entry": "fast_mon_thu",
+   "scene": "palms",
+   "colours": "e2",
+   "seed": 738859
+  },
+  {
+   "id": "sleep",
+   "time": "20:30",
+   "reason": "Using usual time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-27T19:00:00+04:00",
+    "2026-12-28T00:00:00+04:00"
+   ],
+   "at": "2026-12-27T20:30:00+04:00",
+   "title": "أَذْكَارُ النَّوْمِ",
+   "label": "",
+   "entry": "nas",
+   "scene": "sea",
+   "colours": "n3",
+   "seed": 980779
+  }
+ ],
+ "skipped": []
+}
