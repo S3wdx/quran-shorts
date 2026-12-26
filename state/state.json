@@ -1,35 +1,5 @@
 {
- "pending": {
-  "id": "47508dc75f",
-  "passage": "42:19-19",
-  "ref": "42:19",
-  "theme": "Allah is Subtle with His servants",
-  "title_ar": "سُورَةُ الشُّورَىٰ",
-  "title_en": "Surah Ash-Shura",
-  "subtitle": "Surah Ash-Shura · 42:19",
-  "reciter": "Ahmed Al-Ajmi",
-  "reciter_tag": "AhmedAlAjmi",
-  "reciter_ar": "أحمد بن علي العجمي",
-  "seconds": 15.2,
-  "director_ai": true,
-  "scene": "rain on leaves",
-  "director_note": "The soft sunlight and raindrops on the leaves perfectly capture the theme of Allah's subtle provision and gentle care.",
-  "look": "cool",
-  "review": {
-   "ok": true,
-   "problem": "",
-   "summary": "Calm footage of rain on green leaves."
-  },
-  "pexels_id": "pb-214576",
-  "pexels_page": "https://pixabay.com/videos/id-214576/",
-  "source": "Pixabay",
-  "caption": "ٱللَّهُ لَطِيفٌۢ بِعِبَادِهِۦ يَرْزُقُ مَن يَشَآءُ ۖ وَهُوَ ٱلْقَوِىُّ ٱلْعَزِيزُ ﴿١٩﴾\n\n[سُورَةُ الشُّورَىٰ - الآية ١٩]\n\n🎙 بصوت القارئ أحمد بن علي العجمي\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_الشورى #أحمد_بن_علي_العجمي #Quran",
-  "cover_ms": 2500,
-  "video_url": "https://media.zernio.com/temp/1798258370992_f396916939e7035c_quran_47508dc75f.mp4",
-  "made_at": "2026-12-26T04:12:52+00:00",
-  "status": "pending",
-  "tg_message_id": 62
- },
+ "pending": null,
  "history": [
   {
    "id": "6b292c5ab3",
@@ -381,8 +351,40 @@
    "status": "post_problem",
    "tg_message_id": 58,
    "zernio_post_id": "6b2e96e6fa26536ac68f9b88"
+  },
+  {
+   "id": "47508dc75f",
+   "passage": "42:19-19",
+   "ref": "42:19",
+   "theme": "Allah is Subtle with His servants",
+   "title_ar": "سُورَةُ الشُّورَىٰ",
+   "title_en": "Surah Ash-Shura",
+   "subtitle": "Surah Ash-Shura · 42:19",
+   "reciter": "Ahmed Al-Ajmi",
+   "reciter_tag": "AhmedAlAjmi",
+   "reciter_ar": "أحمد بن علي العجمي",
+   "seconds": 15.2,
+   "director_ai": true,
+   "scene": "rain on leaves",
+   "director_note": "The soft sunlight and raindrops on the leaves perfectly capture the theme of Allah's subtle provision and gentle care.",
+   "look": "cool",
+   "review": {
+    "ok": true,
+    "problem": "",
+    "summary": "Calm footage of rain on green leaves."
+   },
+   "pexels_id": "pb-214576",
+   "pexels_page": "https://pixabay.com/videos/id-214576/",
+   "source": "Pixabay",
+   "caption": "ٱللَّهُ لَطِيفٌۢ بِعِبَادِهِۦ يَرْزُقُ مَن يَشَآءُ ۖ وَهُوَ ٱلْقَوِىُّ ٱلْعَزِيزُ ﴿١٩﴾\n\n[سُورَةُ الشُّورَىٰ - الآية ١٩]\n\n🎙 بصوت القارئ أحمد بن علي العجمي\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_الشورى #أحمد_بن_علي_العجمي #Quran",
+   "cover_ms": 2500,
+   "video_url": "https://media.zernio.com/temp/1798258370992_f396916939e7035c_quran_47508dc75f.mp4",
+   "made_at": "2026-12-26T04:12:52+00:00",
+   "status": "posted",
+   "tg_message_id": 62,
+   "zernio_post_id": "6b2fb62e1bdf925a3d03a147"
   }
  ],
- "tg_offset": 952987135,
+ "tg_offset": 952987136,
  "last_slot": "2026-12-26T04:05:00+00:00"
 }
