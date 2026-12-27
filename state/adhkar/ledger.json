@@ -127,7 +127,7 @@
    "closed": "2026-12-27T06:20:47+04:00"
   },
   "2026-12-27-evening": {
-   "status": "scheduled",
+   "status": "published",
    "at": "2026-12-27T15:49:00+04:00",
    "end": "2026-12-27T17:41:00+04:00",
    "entry": "falaq",
@@ -135,7 +135,10 @@
    "design": "pattern-e1",
    "tries": 1,
    "retries": 0,
-   "post_id": "6b301d6aa1c352818310cc45"
+   "post_id": "6b301d6aa1c352818310cc45",
+   "url": "https://www.instagram.com/stories/971quran/4061362679968153284",
+   "why": "",
+   "closed": "2026-12-27T15:50:47+04:00"
   },
   "2026-12-27-fast_monday": {
    "status": "scheduled",
