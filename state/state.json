@@ -1,5 +1,35 @@
 {
- "pending": null,
+ "pending": {
+  "id": "cf5e824fc8",
+  "passage": "21:83-84",
+  "ref": "21:83-84",
+  "theme": "The patience of Ayyub",
+  "title_ar": "سُورَةُ الأَنبِيَاءِ",
+  "title_en": "Surah Al-Anbiyaa",
+  "subtitle": "Surah Al-Anbiyaa · 21:83-84",
+  "reciter": "Mahmoud Khalil Al-Husary",
+  "reciter_tag": "AlHusary",
+  "reciter_ar": "محمود خليل الحصري",
+  "seconds": 49.4,
+  "director_ai": true,
+  "scene": "waterfall nature",
+  "director_note": "The bright, flowing turquoise water evokes a sense of divine relief and mercy following adversity.",
+  "look": "cool",
+  "review": {
+   "ok": true,
+   "problem": "",
+   "summary": "A calm nature background featuring a waterfall and flowing river."
+  },
+  "pexels_id": "pb-126442",
+  "pexels_page": "https://pixabay.com/videos/id-126442/",
+  "source": "Pixabay",
+  "caption": "۞ وَأَيُّوبَ إِذْ نَادَىٰ رَبَّهُۥٓ أَنِّى مَسَّنِىَ ٱلضُّرُّ وَأَنتَ أَرْحَمُ ٱلرَّٰحِمِينَ ﴿٨٣﴾ فَٱسْتَجَبْنَا لَهُۥ فَكَشَفْنَا مَا بِهِۦ مِن ضُرٍّۢ ۖ وَءَاتَيْنَٰهُ أَهْلَهُۥ وَمِثْلَهُم مَّعَهُمْ رَحْمَةًۭ مِّنْ عِندِنَا وَذِكْرَىٰ لِلْعَٰبِدِينَ ﴿٨٤﴾\n\n[سُورَةُ الأَنبِيَاءِ - الآيات ٨٣-٨٤]\n\n🎙 بصوت القارئ محمود خليل الحصري\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_الأنبياء #محمود_خليل_الحصري #Quran",
+  "cover_ms": 2500,
+  "video_url": "https://media.zernio.com/temp/1798388090464_ebe4191462b0c699_quran_cf5e824fc8.mp4",
+  "made_at": "2026-12-27T16:14:52+00:00",
+  "status": "pending",
+  "tg_message_id": 74
+ },
  "history": [
   {
    "id": "6b292c5ab3",
@@ -450,5 +480,5 @@
   }
  ],
  "tg_offset": 952987138,
- "last_slot": "2026-12-27T04:05:00+00:00"
+ "last_slot": "2026-12-27T16:05:00+00:00"
 }
