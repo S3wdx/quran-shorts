@@ -113,7 +113,7 @@
    "closed": "2026-12-26T20:31:08+04:00"
   },
   "2026-12-27-morning": {
-   "status": "scheduled",
+   "status": "published",
    "at": "2026-12-27T06:10:00+04:00",
    "end": "2026-12-27T06:59:00+04:00",
    "entry": "morning_bika",
@@ -121,7 +121,10 @@
    "design": "dunes-m4",
    "tries": 1,
    "retries": 0,
-   "post_id": "6b301d479753aaed4124a8e3"
+   "post_id": "6b301d479753aaed4124a8e3",
+   "url": "https://www.instagram.com/stories/971quran/4061071276243084616",
+   "why": "",
+   "closed": "2026-12-27T06:20:47+04:00"
   },
   "2026-12-27-evening": {
    "status": "scheduled",
