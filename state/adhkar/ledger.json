@@ -167,6 +167,39 @@
    "url": "https://www.instagram.com/stories/971quran/4061504485547914187",
    "why": "",
    "closed": "2026-12-27T20:40:43+04:00"
+  },
+  "2026-12-28-morning": {
+   "status": "scheduled",
+   "at": "2026-12-28T06:10:00+04:00",
+   "end": "2026-12-28T06:59:00+04:00",
+   "entry": "subhan_adada_khalqih",
+   "scene": "palms",
+   "design": "palms-m4",
+   "tries": 1,
+   "retries": 0,
+   "post_id": "6b316e88e2afed92e7a8a1d3"
+  },
+  "2026-12-28-evening": {
+   "status": "scheduled",
+   "at": "2026-12-28T15:50:00+04:00",
+   "end": "2026-12-28T17:42:00+04:00",
+   "entry": "alim_alghayb",
+   "scene": "sea",
+   "design": "sea-e2",
+   "tries": 1,
+   "retries": 0,
+   "post_id": "6b316ea5587e9e998ce737b6"
+  },
+  "2026-12-28-sleep": {
+   "status": "scheduled",
+   "at": "2026-12-28T20:31:00+04:00",
+   "end": "2026-12-29T00:00:00+04:00",
+   "entry": "sleep_bismik",
+   "scene": "dunes",
+   "design": "dunes-n2",
+   "tries": 1,
+   "retries": 0,
+   "post_id": "6b316eaaf5523506db4452af"
   }
  },
  "told": {}

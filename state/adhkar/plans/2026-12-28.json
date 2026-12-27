@@ -1,0 +1,70 @@
+{
+ "date": "2026-12-28",
+ "weekday": "Monday",
+ "hijri": "19 Rajab 1448",
+ "city": "Dubai",
+ "prayer_times": {
+  "fajr": "05:40",
+  "sunrise": "06:59",
+  "dhuhr": "12:23",
+  "asr": "15:20",
+  "maghrib": "17:42",
+  "isha": "19:01"
+ },
+ "prayer_source": "official UAE table",
+ "planner": "AI plan checked by code",
+ "stories": [
+  {
+   "id": "morning",
+   "time": "06:10",
+   "reason": "Following the usual morning time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-28T05:40:00+04:00",
+    "2026-12-28T06:59:00+04:00"
+   ],
+   "at": "2026-12-28T06:10:00+04:00",
+   "title": "أَذْكَارُ الصَّبَاحِ",
+   "label": "",
+   "entry": "subhan_adada_khalqih",
+   "scene": "palms",
+   "colours": "m4",
+   "seed": 115097
+  },
+  {
+   "id": "evening",
+   "time": "15:50",
+   "reason": "Following the usual evening time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-28T15:20:00+04:00",
+    "2026-12-28T17:42:00+04:00"
+   ],
+   "at": "2026-12-28T15:50:00+04:00",
+   "title": "أَذْكَارُ الْمَسَاءِ",
+   "label": "",
+   "entry": "alim_alghayb",
+   "scene": "sea",
+   "colours": "e2",
+   "seed": 790261
+  },
+  {
+   "id": "sleep",
+   "time": "20:31",
+   "reason": "Following the usual bedtime.",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-28T19:01:00+04:00",
+    "2026-12-29T00:00:00+04:00"
+   ],
+   "at": "2026-12-28T20:31:00+04:00",
+   "title": "أَذْكَارُ النَّوْمِ",
+   "label": "",
+   "entry": "sleep_bismik",
+   "scene": "dunes",
+   "colours": "n2",
+   "seed": 148705
+  }
+ ],
+ "skipped": []
+}
