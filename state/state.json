@@ -1,35 +1,5 @@
 {
- "pending": {
-  "id": "87e0a3ed36",
-  "passage": "3:200-200",
-  "ref": "3:200",
-  "theme": "Be patient and steadfast",
-  "title_ar": "سُورَةُ آلِ عِمۡرَانَ",
-  "title_en": "Surah Aal-i-Imraan",
-  "subtitle": "Surah Aal-i-Imraan · 3:200",
-  "reciter": "Abdullah Basfar",
-  "reciter_tag": "Basfar",
-  "reciter_ar": "عبد الله بصفر",
-  "seconds": 17.0,
-  "director_ai": true,
-  "scene": "ocean waves calm",
-  "director_note": "The gentle, rhythmic ripples of the ocean surface perfectly symbolize the steady and patient perseverance mentioned in the verse.",
-  "look": "soft",
-  "review": {
-   "ok": true,
-   "problem": "",
-   "summary": "Calm ocean waves at dusk."
-  },
-  "pexels_id": "pb-286278",
-  "pexels_page": "https://pixabay.com/videos/id-286278/",
-  "source": "Pixabay",
-  "caption": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱصْبِرُوا۟ وَصَابِرُوا۟ وَرَابِطُوا۟ وَٱتَّقُوا۟ ٱللَّهَ لَعَلَّكُمْ تُفْلِحُونَ ﴿٢٠٠﴾\n\n[سُورَةُ آلِ عِمۡرَانَ - الآية ٢٠٠]\n\n🎙 بصوت القارئ عبد الله بصفر\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_ال_عمران #عبد_الله_بصفر #Quran",
-  "cover_ms": 2500,
-  "video_url": "https://media.zernio.com/temp/1798344706089_f44bf8e024954681_quran_87e0a3ed36.mp4",
-  "made_at": "2026-12-27T04:11:47+00:00",
-  "status": "pending",
-  "tg_message_id": 70
- },
+ "pending": null,
  "history": [
   {
    "id": "6b292c5ab3",
@@ -445,8 +415,40 @@
    "status": "post_problem",
    "tg_message_id": 66,
    "zernio_post_id": "6b2fe8c63194b0a163276b09"
+  },
+  {
+   "id": "87e0a3ed36",
+   "passage": "3:200-200",
+   "ref": "3:200",
+   "theme": "Be patient and steadfast",
+   "title_ar": "سُورَةُ آلِ عِمۡرَانَ",
+   "title_en": "Surah Aal-i-Imraan",
+   "subtitle": "Surah Aal-i-Imraan · 3:200",
+   "reciter": "Abdullah Basfar",
+   "reciter_tag": "Basfar",
+   "reciter_ar": "عبد الله بصفر",
+   "seconds": 17.0,
+   "director_ai": true,
+   "scene": "ocean waves calm",
+   "director_note": "The gentle, rhythmic ripples of the ocean surface perfectly symbolize the steady and patient perseverance mentioned in the verse.",
+   "look": "soft",
+   "review": {
+    "ok": true,
+    "problem": "",
+    "summary": "Calm ocean waves at dusk."
+   },
+   "pexels_id": "pb-286278",
+   "pexels_page": "https://pixabay.com/videos/id-286278/",
+   "source": "Pixabay",
+   "caption": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱصْبِرُوا۟ وَصَابِرُوا۟ وَرَابِطُوا۟ وَٱتَّقُوا۟ ٱللَّهَ لَعَلَّكُمْ تُفْلِحُونَ ﴿٢٠٠﴾\n\n[سُورَةُ آلِ عِمۡرَانَ - الآية ٢٠٠]\n\n🎙 بصوت القارئ عبد الله بصفر\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_ال_عمران #عبد_الله_بصفر #Quran",
+   "cover_ms": 2500,
+   "video_url": "https://media.zernio.com/temp/1798344706089_f44bf8e024954681_quran_87e0a3ed36.mp4",
+   "made_at": "2026-12-27T04:11:47+00:00",
+   "status": "posted",
+   "tg_message_id": 70,
+   "zernio_post_id": "6b30ca8578965221bb5f5b98"
   }
  ],
- "tg_offset": 952987137,
+ "tg_offset": 952987138,
  "last_slot": "2026-12-27T04:05:00+00:00"
 }
