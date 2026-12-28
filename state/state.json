@@ -1,35 +1,5 @@
 {
- "pending": {
-  "id": "d00222c9c8",
-  "passage": "18:46-46",
-  "ref": "18:46",
-  "theme": "What truly remains",
-  "title_ar": "سُورَةُ الكَهۡفِ",
-  "title_en": "Surah Al-Kahf",
-  "subtitle": "Surah Al-Kahf · 18:46",
-  "reciter": "Muhammad Ayyub",
-  "reciter_tag": "MuhammadAyyub",
-  "reciter_ar": "محمد أيوب",
-  "seconds": 17.5,
-  "director_ai": true,
-  "scene": "clouds timelapse",
-  "director_note": "The combination of eternal stars and moving clouds perfectly captures the contrast between the fleeting worldly life and enduring good deeds.",
-  "look": "golden",
-  "review": {
-   "ok": true,
-   "problem": "",
-   "summary": "A dark, calm background of clouds."
-  },
-  "pexels_id": "pb-205427",
-  "pexels_page": "https://pixabay.com/videos/id-205427/",
-  "source": "Pixabay",
-  "caption": "ٱلْمَالُ وَٱلْبَنُونَ زِينَةُ ٱلْحَيَوٰةِ ٱلدُّنْيَا ۖ وَٱلْبَٰقِيَٰتُ ٱلصَّٰلِحَٰتُ خَيْرٌ عِندَ رَبِّكَ ثَوَابًۭا وَخَيْرٌ أَمَلًۭا ﴿٤٦﴾\n\n[سُورَةُ الكَهۡفِ - الآية ٤٦]\n\n🎙 بصوت القارئ محمد أيوب\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_الكهف #محمد_أيوب #Quran",
-  "cover_ms": 2500,
-  "video_url": "https://media.zernio.com/temp/1798431176125_040936164420254f_quran_d00222c9c8.mp4",
-  "made_at": "2026-12-28T04:12:58+00:00",
-  "status": "pending",
-  "tg_message_id": 76
- },
+ "pending": null,
  "history": [
   {
    "id": "6b292c5ab3",
@@ -508,8 +478,40 @@
    "made_at": "2026-12-27T16:14:52+00:00",
    "status": "expired",
    "tg_message_id": 74
+  },
+  {
+   "id": "d00222c9c8",
+   "passage": "18:46-46",
+   "ref": "18:46",
+   "theme": "What truly remains",
+   "title_ar": "سُورَةُ الكَهۡفِ",
+   "title_en": "Surah Al-Kahf",
+   "subtitle": "Surah Al-Kahf · 18:46",
+   "reciter": "Muhammad Ayyub",
+   "reciter_tag": "MuhammadAyyub",
+   "reciter_ar": "محمد أيوب",
+   "seconds": 17.5,
+   "director_ai": true,
+   "scene": "clouds timelapse",
+   "director_note": "The combination of eternal stars and moving clouds perfectly captures the contrast between the fleeting worldly life and enduring good deeds.",
+   "look": "golden",
+   "review": {
+    "ok": true,
+    "problem": "",
+    "summary": "A dark, calm background of clouds."
+   },
+   "pexels_id": "pb-205427",
+   "pexels_page": "https://pixabay.com/videos/id-205427/",
+   "source": "Pixabay",
+   "caption": "ٱلْمَالُ وَٱلْبَنُونَ زِينَةُ ٱلْحَيَوٰةِ ٱلدُّنْيَا ۖ وَٱلْبَٰقِيَٰتُ ٱلصَّٰلِحَٰتُ خَيْرٌ عِندَ رَبِّكَ ثَوَابًۭا وَخَيْرٌ أَمَلًۭا ﴿٤٦﴾\n\n[سُورَةُ الكَهۡفِ - الآية ٤٦]\n\n🎙 بصوت القارئ محمد أيوب\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_الكهف #محمد_أيوب #Quran",
+   "cover_ms": 2500,
+   "video_url": "https://media.zernio.com/temp/1798431176125_040936164420254f_quran_d00222c9c8.mp4",
+   "made_at": "2026-12-28T04:12:58+00:00",
+   "status": "posted",
+   "tg_message_id": 76,
+   "zernio_post_id": "6b32722d146172530cc4e568"
   }
  ],
- "tg_offset": 952987138,
+ "tg_offset": 952987139,
  "last_slot": "2026-12-28T04:05:00+00:00"
 }
