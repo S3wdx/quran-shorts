@@ -183,7 +183,7 @@
    "closed": "2026-12-28T06:11:07+04:00"
   },
   "2026-12-28-evening": {
-   "status": "scheduled",
+   "status": "published",
    "at": "2026-12-28T15:50:00+04:00",
    "end": "2026-12-28T17:42:00+04:00",
    "entry": "alim_alghayb",
@@ -191,7 +191,10 @@
    "design": "sea-e2",
    "tries": 1,
    "retries": 0,
-   "post_id": "6b316ea5587e9e998ce737b6"
+   "post_id": "6b316ea5587e9e998ce737b6",
+   "url": "https://www.instagram.com/stories/971quran/4062087973947511601",
+   "why": "",
+   "closed": "2026-12-28T16:01:00+04:00"
   },
   "2026-12-28-sleep": {
    "status": "scheduled",
