@@ -1,34 +1,34 @@
 {
  "pending": {
-  "id": "cf5e824fc8",
-  "passage": "21:83-84",
-  "ref": "21:83-84",
-  "theme": "The patience of Ayyub",
-  "title_ar": "سُورَةُ الأَنبِيَاءِ",
-  "title_en": "Surah Al-Anbiyaa",
-  "subtitle": "Surah Al-Anbiyaa · 21:83-84",
-  "reciter": "Mahmoud Khalil Al-Husary",
-  "reciter_tag": "AlHusary",
-  "reciter_ar": "محمود خليل الحصري",
-  "seconds": 49.4,
+  "id": "d00222c9c8",
+  "passage": "18:46-46",
+  "ref": "18:46",
+  "theme": "What truly remains",
+  "title_ar": "سُورَةُ الكَهۡفِ",
+  "title_en": "Surah Al-Kahf",
+  "subtitle": "Surah Al-Kahf · 18:46",
+  "reciter": "Muhammad Ayyub",
+  "reciter_tag": "MuhammadAyyub",
+  "reciter_ar": "محمد أيوب",
+  "seconds": 17.5,
   "director_ai": true,
-  "scene": "waterfall nature",
-  "director_note": "The bright, flowing turquoise water evokes a sense of divine relief and mercy following adversity.",
-  "look": "cool",
+  "scene": "clouds timelapse",
+  "director_note": "The combination of eternal stars and moving clouds perfectly captures the contrast between the fleeting worldly life and enduring good deeds.",
+  "look": "golden",
   "review": {
    "ok": true,
    "problem": "",
-   "summary": "A calm nature background featuring a waterfall and flowing river."
+   "summary": "A dark, calm background of clouds."
   },
-  "pexels_id": "pb-126442",
-  "pexels_page": "https://pixabay.com/videos/id-126442/",
+  "pexels_id": "pb-205427",
+  "pexels_page": "https://pixabay.com/videos/id-205427/",
   "source": "Pixabay",
-  "caption": "۞ وَأَيُّوبَ إِذْ نَادَىٰ رَبَّهُۥٓ أَنِّى مَسَّنِىَ ٱلضُّرُّ وَأَنتَ أَرْحَمُ ٱلرَّٰحِمِينَ ﴿٨٣﴾ فَٱسْتَجَبْنَا لَهُۥ فَكَشَفْنَا مَا بِهِۦ مِن ضُرٍّۢ ۖ وَءَاتَيْنَٰهُ أَهْلَهُۥ وَمِثْلَهُم مَّعَهُمْ رَحْمَةًۭ مِّنْ عِندِنَا وَذِكْرَىٰ لِلْعَٰبِدِينَ ﴿٨٤﴾\n\n[سُورَةُ الأَنبِيَاءِ - الآيات ٨٣-٨٤]\n\n🎙 بصوت القارئ محمود خليل الحصري\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_الأنبياء #محمود_خليل_الحصري #Quran",
+  "caption": "ٱلْمَالُ وَٱلْبَنُونَ زِينَةُ ٱلْحَيَوٰةِ ٱلدُّنْيَا ۖ وَٱلْبَٰقِيَٰتُ ٱلصَّٰلِحَٰتُ خَيْرٌ عِندَ رَبِّكَ ثَوَابًۭا وَخَيْرٌ أَمَلًۭا ﴿٤٦﴾\n\n[سُورَةُ الكَهۡفِ - الآية ٤٦]\n\n🎙 بصوت القارئ محمد أيوب\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_الكهف #محمد_أيوب #Quran",
   "cover_ms": 2500,
-  "video_url": "https://media.zernio.com/temp/1798388090464_ebe4191462b0c699_quran_cf5e824fc8.mp4",
-  "made_at": "2026-12-27T16:14:52+00:00",
+  "video_url": "https://media.zernio.com/temp/1798431176125_040936164420254f_quran_d00222c9c8.mp4",
+  "made_at": "2026-12-28T04:12:58+00:00",
   "status": "pending",
-  "tg_message_id": 74
+  "tg_message_id": 76
  },
  "history": [
   {
@@ -477,8 +477,39 @@
    "status": "posted",
    "tg_message_id": 70,
    "zernio_post_id": "6b30ca8578965221bb5f5b98"
+  },
+  {
+   "id": "cf5e824fc8",
+   "passage": "21:83-84",
+   "ref": "21:83-84",
+   "theme": "The patience of Ayyub",
+   "title_ar": "سُورَةُ الأَنبِيَاءِ",
+   "title_en": "Surah Al-Anbiyaa",
+   "subtitle": "Surah Al-Anbiyaa · 21:83-84",
+   "reciter": "Mahmoud Khalil Al-Husary",
+   "reciter_tag": "AlHusary",
+   "reciter_ar": "محمود خليل الحصري",
+   "seconds": 49.4,
+   "director_ai": true,
+   "scene": "waterfall nature",
+   "director_note": "The bright, flowing turquoise water evokes a sense of divine relief and mercy following adversity.",
+   "look": "cool",
+   "review": {
+    "ok": true,
+    "problem": "",
+    "summary": "A calm nature background featuring a waterfall and flowing river."
+   },
+   "pexels_id": "pb-126442",
+   "pexels_page": "https://pixabay.com/videos/id-126442/",
+   "source": "Pixabay",
+   "caption": "۞ وَأَيُّوبَ إِذْ نَادَىٰ رَبَّهُۥٓ أَنِّى مَسَّنِىَ ٱلضُّرُّ وَأَنتَ أَرْحَمُ ٱلرَّٰحِمِينَ ﴿٨٣﴾ فَٱسْتَجَبْنَا لَهُۥ فَكَشَفْنَا مَا بِهِۦ مِن ضُرٍّۢ ۖ وَءَاتَيْنَٰهُ أَهْلَهُۥ وَمِثْلَهُم مَّعَهُمْ رَحْمَةًۭ مِّنْ عِندِنَا وَذِكْرَىٰ لِلْعَٰبِدِينَ ﴿٨٤﴾\n\n[سُورَةُ الأَنبِيَاءِ - الآيات ٨٣-٨٤]\n\n🎙 بصوت القارئ محمود خليل الحصري\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_الأنبياء #محمود_خليل_الحصري #Quran",
+   "cover_ms": 2500,
+   "video_url": "https://media.zernio.com/temp/1798388090464_ebe4191462b0c699_quran_cf5e824fc8.mp4",
+   "made_at": "2026-12-27T16:14:52+00:00",
+   "status": "expired",
+   "tg_message_id": 74
   }
  ],
  "tg_offset": 952987138,
- "last_slot": "2026-12-27T16:05:00+00:00"
+ "last_slot": "2026-12-28T04:05:00+00:00"
 }
