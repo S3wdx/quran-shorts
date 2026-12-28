@@ -1,0 +1,70 @@
+{
+ "date": "2026-12-29",
+ "weekday": "Tuesday",
+ "hijri": "20 Rajab 1448",
+ "city": "Dubai",
+ "prayer_times": {
+  "fajr": "05:41",
+  "sunrise": "06:59",
+  "dhuhr": "12:24",
+  "asr": "15:20",
+  "maghrib": "17:42",
+  "isha": "19:01"
+ },
+ "prayer_source": "official UAE table",
+ "planner": "AI plan checked by code",
+ "stories": [
+  {
+   "id": "morning",
+   "time": "06:11",
+   "reason": "Usual morning time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-29T05:41:00+04:00",
+    "2026-12-29T06:59:00+04:00"
+   ],
+   "at": "2026-12-29T06:11:00+04:00",
+   "title": "أَذْكَارُ الصَّبَاحِ",
+   "label": "",
+   "entry": "dhikr_bukrah",
+   "scene": "clouds",
+   "colours": "m2",
+   "seed": 609081
+  },
+  {
+   "id": "evening",
+   "time": "15:50",
+   "reason": "Usual evening time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-29T15:20:00+04:00",
+    "2026-12-29T17:42:00+04:00"
+   ],
+   "at": "2026-12-29T15:50:00+04:00",
+   "title": "أَذْكَارُ الْمَسَاءِ",
+   "label": "",
+   "entry": "dhikr_bukrah",
+   "scene": "mosque",
+   "colours": "e1",
+   "seed": 418276
+  },
+  {
+   "id": "sleep",
+   "time": "20:31",
+   "reason": "Usual sleep time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-29T19:01:00+04:00",
+    "2026-12-30T00:00:00+04:00"
+   ],
+   "at": "2026-12-29T20:31:00+04:00",
+   "title": "أَذْكَارُ النَّوْمِ",
+   "label": "",
+   "entry": "sleep_khalaqta",
+   "scene": "arch",
+   "colours": "n3",
+   "seed": 507154
+  }
+ ],
+ "skipped": []
+}
