@@ -1,35 +1,5 @@
 {
- "pending": {
-  "id": "72ecc99fe2",
-  "passage": "11:6-6",
-  "ref": "11:6",
-  "theme": "Every creature's provision",
-  "title_ar": "سُورَةُ هُودٍ",
-  "title_en": "Surah Hud",
-  "subtitle": "Surah Hud · 11:6",
-  "reciter": "Mishary Rashid Alafasy",
-  "reciter_tag": "Alafasy",
-  "reciter_ar": "مشاري راشد العفاسي",
-  "seconds": 27.2,
-  "director_ai": true,
-  "scene": "green valley river",
-  "director_note": "the river flowing through the lush green valley represents Allah's provision of sustenance for all creatures",
-  "look": "natural",
-  "review": {
-   "ok": true,
-   "problem": "",
-   "summary": "A calm river flowing through a lush green valley with mountains."
-  },
-  "pexels_id": "pb-122543",
-  "pexels_page": "https://pixabay.com/videos/id-122543/",
-  "source": "Pixabay",
-  "caption": "۞ وَمَا مِن دَآبَّةٍۢ فِى ٱلْأَرْضِ إِلَّا عَلَى ٱللَّهِ رِزْقُهَا وَيَعْلَمُ مُسْتَقَرَّهَا وَمُسْتَوْدَعَهَا ۚ كُلٌّۭ فِى كِتَٰبٍۢ مُّبِينٍۢ ﴿٦﴾\n\n[سُورَةُ هُودٍ - الآية ٦]\n\n🎙 بصوت القارئ مشاري راشد العفاسي\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_هود #مشاري_راشد_العفاسي #Quran",
-  "cover_ms": 2500,
-  "video_url": "https://media.zernio.com/temp/1798474397600_2630fe4b2a4047a7_quran_72ecc99fe2.mp4",
-  "made_at": "2026-12-28T16:13:20+00:00",
-  "status": "pending",
-  "tg_message_id": 80
- },
+ "pending": null,
  "history": [
   {
    "id": "6b292c5ab3",
@@ -540,8 +510,40 @@
    "status": "posted",
    "tg_message_id": 76,
    "zernio_post_id": "6b32722d146172530cc4e568"
+  },
+  {
+   "id": "72ecc99fe2",
+   "passage": "11:6-6",
+   "ref": "11:6",
+   "theme": "Every creature's provision",
+   "title_ar": "سُورَةُ هُودٍ",
+   "title_en": "Surah Hud",
+   "subtitle": "Surah Hud · 11:6",
+   "reciter": "Mishary Rashid Alafasy",
+   "reciter_tag": "Alafasy",
+   "reciter_ar": "مشاري راشد العفاسي",
+   "seconds": 27.2,
+   "director_ai": true,
+   "scene": "green valley river",
+   "director_note": "the river flowing through the lush green valley represents Allah's provision of sustenance for all creatures",
+   "look": "natural",
+   "review": {
+    "ok": true,
+    "problem": "",
+    "summary": "A calm river flowing through a lush green valley with mountains."
+   },
+   "pexels_id": "pb-122543",
+   "pexels_page": "https://pixabay.com/videos/id-122543/",
+   "source": "Pixabay",
+   "caption": "۞ وَمَا مِن دَآبَّةٍۢ فِى ٱلْأَرْضِ إِلَّا عَلَى ٱللَّهِ رِزْقُهَا وَيَعْلَمُ مُسْتَقَرَّهَا وَمُسْتَوْدَعَهَا ۚ كُلٌّۭ فِى كِتَٰبٍۢ مُّبِينٍۢ ﴿٦﴾\n\n[سُورَةُ هُودٍ - الآية ٦]\n\n🎙 بصوت القارئ مشاري راشد العفاسي\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_هود #مشاري_راشد_العفاسي #Quran",
+   "cover_ms": 2500,
+   "video_url": "https://media.zernio.com/temp/1798474397600_2630fe4b2a4047a7_quran_72ecc99fe2.mp4",
+   "made_at": "2026-12-28T16:13:20+00:00",
+   "status": "posted",
+   "tg_message_id": 80,
+   "zernio_post_id": "6b32a12bf62e1d8d2a77330a"
   }
  ],
- "tg_offset": 952987139,
+ "tg_offset": 952987140,
  "last_slot": "2026-12-28T16:05:00+00:00"
 }
