@@ -1,0 +1,87 @@
+{
+ "date": "2026-12-30",
+ "weekday": "Wednesday",
+ "hijri": "21 Rajab 1448",
+ "city": "Dubai",
+ "prayer_times": {
+  "fajr": "05:41",
+  "sunrise": "07:00",
+  "dhuhr": "12:24",
+  "asr": "15:21",
+  "maghrib": "17:43",
+  "isha": "19:02"
+ },
+ "prayer_source": "official UAE table",
+ "planner": "AI plan checked by code",
+ "stories": [
+  {
+   "id": "morning",
+   "time": "06:11",
+   "reason": "Usual morning time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-30T05:41:00+04:00",
+    "2026-12-30T07:00:00+04:00"
+   ],
+   "at": "2026-12-30T06:11:00+04:00",
+   "title": "أَذْكَارُ الصَّبَاحِ",
+   "label": "",
+   "entry": "ikhlas",
+   "scene": "arch",
+   "colours": "m2",
+   "seed": 152799
+  },
+  {
+   "id": "evening",
+   "time": "15:51",
+   "reason": "Usual evening time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-30T15:21:00+04:00",
+    "2026-12-30T17:43:00+04:00"
+   ],
+   "at": "2026-12-30T15:51:00+04:00",
+   "title": "أَذْكَارُ الْمَسَاءِ",
+   "label": "",
+   "entry": "sayyid_istighfar",
+   "scene": "dunes",
+   "colours": "e2",
+   "seed": 638841
+  },
+  {
+   "id": "fast_thursday",
+   "time": "18:13",
+   "reason": "Usual time for fasting reminder.",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-30T17:43:00+04:00",
+    "2026-12-30T19:32:00+04:00"
+   ],
+   "at": "2026-12-30T18:13:00+04:00",
+   "title": "صِيَامُ الْخَمِيسِ",
+   "label": "غدًا الخميس",
+   "entry": "fast_mon_thu",
+   "scene": "sea",
+   "colours": "e1",
+   "seed": 284531
+  },
+  {
+   "id": "sleep",
+   "time": "20:32",
+   "reason": "Usual bedtime reminder.",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-30T19:02:00+04:00",
+    "2026-12-31T00:00:00+04:00"
+   ],
+   "at": "2026-12-30T20:32:00+04:00",
+   "title": "أَذْكَارُ النَّوْمِ",
+   "label": "",
+   "entry": "sleep_aslamtu",
+   "scene": "mount",
+   "colours": "n3",
+   "seed": 800598
+  }
+ ],
+ "skipped": []
+}
