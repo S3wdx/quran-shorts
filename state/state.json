@@ -1,34 +1,34 @@
 {
  "pending": {
-  "id": "229726498f",
-  "passage": "31:16-19",
-  "ref": "31:16-19",
-  "theme": "The advice of Luqman",
-  "title_ar": "سُورَةُ لُقۡمَانَ",
-  "title_en": "Surah Luqman",
-  "subtitle": "Surah Luqman · 31:16-19",
-  "reciter": "Yasser Al-Dosari",
-  "reciter_tag": "YasserAlDosari",
-  "reciter_ar": "ياسر الدوسري",
-  "seconds": 80.2,
+  "id": "547fac80ec",
+  "passage": "2:152-153",
+  "ref": "2:152-153",
+  "theme": "Remember Me, I will remember you",
+  "title_ar": "سُورَةُ البَقَرَةِ",
+  "title_en": "Surah Al-Baqara",
+  "subtitle": "Surah Al-Baqara · 2:152-153",
+  "reciter": "Nasser Al-Qatami",
+  "reciter_tag": "NasserAlQatami",
+  "reciter_ar": "ناصر القطامي",
+  "seconds": 21.4,
   "director_ai": true,
-  "scene": "desert dunes sunset",
-  "director_note": "The golden, textured sand dunes reflect the 'subtle' nature of Allah mentioned in the verse and provide a calm, beautiful background.",
-  "look": "soft",
+  "scene": "misty forest sunlight",
+  "director_note": "The sunlight breaking through the misty forest creates a serene and divine atmosphere that complements the themes of remembrance and Allah's presence.",
+  "look": "moody",
   "review": {
    "ok": true,
    "problem": "",
-   "summary": "Calm desert dunes at sunset."
+   "summary": "A calm, misty forest with sunlight filtering through trees."
   },
-  "pexels_id": "pb-128663",
-  "pexels_page": "https://pixabay.com/videos/id-128663/",
+  "pexels_id": "pb-382584",
+  "pexels_page": "https://pixabay.com/videos/id-382584/",
   "source": "Pixabay",
-  "caption": "يَٰبُنَىَّ إِنَّهَآ إِن تَكُ مِثْقَالَ حَبَّةٍۢ مِّنْ خَرْدَلٍۢ فَتَكُن فِى صَخْرَةٍ أَوْ فِى ٱلسَّمَٰوَٰتِ أَوْ فِى ٱلْأَرْضِ يَأْتِ بِهَا ٱللَّهُ ۚ إِنَّ ٱللَّهَ لَطِيفٌ خَبِيرٌۭ ﴿١٦﴾ يَٰبُنَىَّ أَقِمِ ٱلصَّلَوٰةَ وَأْمُرْ بِٱلْمَعْرُوفِ وَٱنْهَ عَنِ ٱلْمُنكَرِ وَٱصْبِرْ عَلَىٰ مَآ أَصَابَكَ ۖ إِنَّ ذَٰلِكَ مِنْ عَزْمِ ٱلْأُمُورِ ﴿١٧﴾ وَلَا تُصَعِّرْ خَدَّكَ لِلنَّاسِ وَلَا تَمْشِ فِى ٱلْأَرْضِ مَرَحًا ۖ إِنَّ ٱللَّهَ لَا يُحِبُّ كُلَّ مُخْتَالٍۢ فَخُورٍۢ ﴿١٨﴾ وَٱقْصِدْ فِى مَشْيِكَ وَٱغْضُضْ مِن صَوْتِكَ ۚ إِنَّ أَنكَرَ ٱلْأَصْوَٰتِ لَصَوْتُ ٱلْحَمِيرِ ﴿١٩﴾\n\n[سُورَةُ لُقۡمَانَ - الآيات ١٦-١٩]\n\n🎙 بصوت القارئ ياسر الدوسري\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_لقمان #ياسر_الدوسري #Quran",
+  "caption": "فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ ﴿١٥٢﴾ يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ ﴿١٥٣﴾\n\n[سُورَةُ البَقَرَةِ - الآيات ١٥٢-١٥٣]\n\n🎙 بصوت القارئ ناصر القطامي\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_البقرة #ناصر_القطامي #Quran",
   "cover_ms": 2500,
-  "video_url": "https://media.zernio.com/temp/1798517646454_0f2fae1e309cd159_quran_229726498f.mp4",
-  "made_at": "2026-12-29T04:14:08+00:00",
+  "video_url": "https://media.zernio.com/temp/1798560715019_f7d3e4657ac013fb_quran_547fac80ec.mp4",
+  "made_at": "2026-12-29T16:11:56+00:00",
   "status": "pending",
-  "tg_message_id": 84
+  "tg_message_id": 86
  },
  "history": [
   {
@@ -572,8 +572,39 @@
    "status": "posted",
    "tg_message_id": 80,
    "zernio_post_id": "6b32a12bf62e1d8d2a77330a"
+  },
+  {
+   "id": "229726498f",
+   "passage": "31:16-19",
+   "ref": "31:16-19",
+   "theme": "The advice of Luqman",
+   "title_ar": "سُورَةُ لُقۡمَانَ",
+   "title_en": "Surah Luqman",
+   "subtitle": "Surah Luqman · 31:16-19",
+   "reciter": "Yasser Al-Dosari",
+   "reciter_tag": "YasserAlDosari",
+   "reciter_ar": "ياسر الدوسري",
+   "seconds": 80.2,
+   "director_ai": true,
+   "scene": "desert dunes sunset",
+   "director_note": "The golden, textured sand dunes reflect the 'subtle' nature of Allah mentioned in the verse and provide a calm, beautiful background.",
+   "look": "soft",
+   "review": {
+    "ok": true,
+    "problem": "",
+    "summary": "Calm desert dunes at sunset."
+   },
+   "pexels_id": "pb-128663",
+   "pexels_page": "https://pixabay.com/videos/id-128663/",
+   "source": "Pixabay",
+   "caption": "يَٰبُنَىَّ إِنَّهَآ إِن تَكُ مِثْقَالَ حَبَّةٍۢ مِّنْ خَرْدَلٍۢ فَتَكُن فِى صَخْرَةٍ أَوْ فِى ٱلسَّمَٰوَٰتِ أَوْ فِى ٱلْأَرْضِ يَأْتِ بِهَا ٱللَّهُ ۚ إِنَّ ٱللَّهَ لَطِيفٌ خَبِيرٌۭ ﴿١٦﴾ يَٰبُنَىَّ أَقِمِ ٱلصَّلَوٰةَ وَأْمُرْ بِٱلْمَعْرُوفِ وَٱنْهَ عَنِ ٱلْمُنكَرِ وَٱصْبِرْ عَلَىٰ مَآ أَصَابَكَ ۖ إِنَّ ذَٰلِكَ مِنْ عَزْمِ ٱلْأُمُورِ ﴿١٧﴾ وَلَا تُصَعِّرْ خَدَّكَ لِلنَّاسِ وَلَا تَمْشِ فِى ٱلْأَرْضِ مَرَحًا ۖ إِنَّ ٱللَّهَ لَا يُحِبُّ كُلَّ مُخْتَالٍۢ فَخُورٍۢ ﴿١٨﴾ وَٱقْصِدْ فِى مَشْيِكَ وَٱغْضُضْ مِن صَوْتِكَ ۚ إِنَّ أَنكَرَ ٱلْأَصْوَٰتِ لَصَوْتُ ٱلْحَمِيرِ ﴿١٩﴾\n\n[سُورَةُ لُقۡمَانَ - الآيات ١٦-١٩]\n\n🎙 بصوت القارئ ياسر الدوسري\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_لقمان #ياسر_الدوسري #Quran",
+   "cover_ms": 2500,
+   "video_url": "https://media.zernio.com/temp/1798517646454_0f2fae1e309cd159_quran_229726498f.mp4",
+   "made_at": "2026-12-29T04:14:08+00:00",
+   "status": "expired",
+   "tg_message_id": 84
   }
  ],
  "tg_offset": 952987140,
- "last_slot": "2026-12-29T04:05:00+00:00"
+ "last_slot": "2026-12-29T16:05:00+00:00"
 }
