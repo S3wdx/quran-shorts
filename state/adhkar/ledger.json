@@ -211,7 +211,7 @@
    "closed": "2026-12-28T20:41:06+04:00"
   },
   "2026-12-29-morning": {
-   "status": "scheduled",
+   "status": "published",
    "at": "2026-12-29T06:11:00+04:00",
    "end": "2026-12-29T06:59:00+04:00",
    "entry": "dhikr_bukrah",
@@ -219,7 +219,10 @@
    "design": "clouds-m2",
    "tries": 1,
    "retries": 0,
-   "post_id": "6b32c01cae0bd6bc0b1411d5"
+   "post_id": "6b32c01cae0bd6bc0b1411d5",
+   "url": "https://www.instagram.com/stories/971quran/4062521306754226494",
+   "why": "",
+   "closed": "2026-12-29T06:20:48+04:00"
   },
   "2026-12-29-evening": {
    "status": "scheduled",
