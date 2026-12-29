@@ -1,5 +1,35 @@
 {
- "pending": null,
+ "pending": {
+  "id": "229726498f",
+  "passage": "31:16-19",
+  "ref": "31:16-19",
+  "theme": "The advice of Luqman",
+  "title_ar": "سُورَةُ لُقۡمَانَ",
+  "title_en": "Surah Luqman",
+  "subtitle": "Surah Luqman · 31:16-19",
+  "reciter": "Yasser Al-Dosari",
+  "reciter_tag": "YasserAlDosari",
+  "reciter_ar": "ياسر الدوسري",
+  "seconds": 80.2,
+  "director_ai": true,
+  "scene": "desert dunes sunset",
+  "director_note": "The golden, textured sand dunes reflect the 'subtle' nature of Allah mentioned in the verse and provide a calm, beautiful background.",
+  "look": "soft",
+  "review": {
+   "ok": true,
+   "problem": "",
+   "summary": "Calm desert dunes at sunset."
+  },
+  "pexels_id": "pb-128663",
+  "pexels_page": "https://pixabay.com/videos/id-128663/",
+  "source": "Pixabay",
+  "caption": "يَٰبُنَىَّ إِنَّهَآ إِن تَكُ مِثْقَالَ حَبَّةٍۢ مِّنْ خَرْدَلٍۢ فَتَكُن فِى صَخْرَةٍ أَوْ فِى ٱلسَّمَٰوَٰتِ أَوْ فِى ٱلْأَرْضِ يَأْتِ بِهَا ٱللَّهُ ۚ إِنَّ ٱللَّهَ لَطِيفٌ خَبِيرٌۭ ﴿١٦﴾ يَٰبُنَىَّ أَقِمِ ٱلصَّلَوٰةَ وَأْمُرْ بِٱلْمَعْرُوفِ وَٱنْهَ عَنِ ٱلْمُنكَرِ وَٱصْبِرْ عَلَىٰ مَآ أَصَابَكَ ۖ إِنَّ ذَٰلِكَ مِنْ عَزْمِ ٱلْأُمُورِ ﴿١٧﴾ وَلَا تُصَعِّرْ خَدَّكَ لِلنَّاسِ وَلَا تَمْشِ فِى ٱلْأَرْضِ مَرَحًا ۖ إِنَّ ٱللَّهَ لَا يُحِبُّ كُلَّ مُخْتَالٍۢ فَخُورٍۢ ﴿١٨﴾ وَٱقْصِدْ فِى مَشْيِكَ وَٱغْضُضْ مِن صَوْتِكَ ۚ إِنَّ أَنكَرَ ٱلْأَصْوَٰتِ لَصَوْتُ ٱلْحَمِيرِ ﴿١٩﴾\n\n[سُورَةُ لُقۡمَانَ - الآيات ١٦-١٩]\n\n🎙 بصوت القارئ ياسر الدوسري\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_لقمان #ياسر_الدوسري #Quran",
+  "cover_ms": 2500,
+  "video_url": "https://media.zernio.com/temp/1798517646454_0f2fae1e309cd159_quran_229726498f.mp4",
+  "made_at": "2026-12-29T04:14:08+00:00",
+  "status": "pending",
+  "tg_message_id": 84
+ },
  "history": [
   {
    "id": "6b292c5ab3",
@@ -545,5 +575,5 @@
   }
  ],
  "tg_offset": 952987140,
- "last_slot": "2026-12-28T16:05:00+00:00"
+ "last_slot": "2026-12-29T04:05:00+00:00"
 }
