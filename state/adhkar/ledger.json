@@ -267,7 +267,7 @@
    "closed": "2026-12-30T06:20:50+04:00"
   },
   "2026-12-30-evening": {
-   "status": "scheduled",
+   "status": "published",
    "at": "2026-12-30T15:51:00+04:00",
    "end": "2026-12-30T17:43:00+04:00",
    "entry": "sayyid_istighfar",
@@ -275,7 +275,10 @@
    "design": "dunes-e2",
    "tries": 1,
    "retries": 0,
-   "post_id": "6b3411d8fa30bc5a4eabbffe"
+   "post_id": "6b3411d8fa30bc5a4eabbffe",
+   "url": "https://www.instagram.com/stories/971quran/4063538540869933798",
+   "why": "",
+   "closed": "2026-12-30T16:00:56+04:00"
   },
   "2026-12-30-fast_thursday": {
    "status": "scheduled",
