@@ -1,35 +1,5 @@
 {
- "pending": {
-  "id": "40a88774d1",
-  "passage": "113:1-5",
-  "ref": "113:1-5",
-  "theme": "The Daybreak",
-  "title_ar": "سُورَةُ الفَلَقِ",
-  "title_en": "Surah Al-Falaq",
-  "subtitle": "Surah Al-Falaq · 113:1-5",
-  "reciter": "Hani Ar-Rifai",
-  "reciter_tag": "HaniArRifai",
-  "reciter_ar": "هاني الرفاعي",
-  "seconds": 31.0,
-  "director_ai": true,
-  "scene": "sunrise clouds",
-  "director_note": "The calm, pastel sunrise clouds perfectly represent the 'Lord of daybreak' and provide a clean background for the text.",
-  "look": "soft",
-  "review": {
-   "ok": true,
-   "problem": "",
-   "summary": "A calm background of dark, moody clouds in a vertical frame."
-  },
-  "pexels_id": "pb-147617",
-  "pexels_page": "https://pixabay.com/videos/id-147617/",
-  "source": "Pixabay",
-  "caption": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ ﴿١﴾ مِن شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ ﴿٤﴾ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾\n\n[سُورَةُ الفَلَقِ - الآيات ١-٥]\n\n🎙 بصوت القارئ هاني الرفاعي\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_الفلق #هاني_الرفاعي #Quran",
-  "cover_ms": 7216,
-  "video_url": "https://media.zernio.com/temp/1798647120448_00d75f7ffa77ddcb_quran_40a88774d1.mp4",
-  "made_at": "2026-12-30T16:12:02+00:00",
-  "status": "pending",
-  "tg_message_id": 90
- },
+ "pending": null,
  "history": [
   {
    "id": "6b292c5ab3",
@@ -665,8 +635,40 @@
    "made_at": "2026-12-30T04:12:12+00:00",
    "status": "expired",
    "tg_message_id": 88
+  },
+  {
+   "id": "40a88774d1",
+   "passage": "113:1-5",
+   "ref": "113:1-5",
+   "theme": "The Daybreak",
+   "title_ar": "سُورَةُ الفَلَقِ",
+   "title_en": "Surah Al-Falaq",
+   "subtitle": "Surah Al-Falaq · 113:1-5",
+   "reciter": "Hani Ar-Rifai",
+   "reciter_tag": "HaniArRifai",
+   "reciter_ar": "هاني الرفاعي",
+   "seconds": 31.0,
+   "director_ai": true,
+   "scene": "sunrise clouds",
+   "director_note": "The calm, pastel sunrise clouds perfectly represent the 'Lord of daybreak' and provide a clean background for the text.",
+   "look": "soft",
+   "review": {
+    "ok": true,
+    "problem": "",
+    "summary": "A calm background of dark, moody clouds in a vertical frame."
+   },
+   "pexels_id": "pb-147617",
+   "pexels_page": "https://pixabay.com/videos/id-147617/",
+   "source": "Pixabay",
+   "caption": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ ﴿١﴾ مِن شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ ﴿٤﴾ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾\n\n[سُورَةُ الفَلَقِ - الآيات ١-٥]\n\n🎙 بصوت القارئ هاني الرفاعي\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_الفلق #هاني_الرفاعي #Quran",
+   "cover_ms": 7216,
+   "video_url": "https://media.zernio.com/temp/1798647120448_00d75f7ffa77ddcb_quran_40a88774d1.mp4",
+   "made_at": "2026-12-30T16:12:02+00:00",
+   "status": "posted",
+   "tg_message_id": 90,
+   "zernio_post_id": "6b352d8b0a036bb2d5ad7bb4"
   }
  ],
- "tg_offset": 952987140,
+ "tg_offset": 952987141,
  "last_slot": "2026-12-30T16:05:00+00:00"
 }
