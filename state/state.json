@@ -1,34 +1,34 @@
 {
  "pending": {
-  "id": "547fac80ec",
-  "passage": "2:152-153",
-  "ref": "2:152-153",
-  "theme": "Remember Me, I will remember you",
-  "title_ar": "سُورَةُ البَقَرَةِ",
-  "title_en": "Surah Al-Baqara",
-  "subtitle": "Surah Al-Baqara · 2:152-153",
-  "reciter": "Nasser Al-Qatami",
-  "reciter_tag": "NasserAlQatami",
-  "reciter_ar": "ناصر القطامي",
-  "seconds": 21.4,
+  "id": "7b7fbba591",
+  "passage": "112:1-4",
+  "ref": "112:1-4",
+  "theme": "Sincerity",
+  "title_ar": "سُورَةُ الإِخۡلَاصِ",
+  "title_en": "Surah Al-Ikhlaas",
+  "subtitle": "Surah Al-Ikhlaas · 112:1-4",
+  "reciter": "Fares Abbad",
+  "reciter_tag": "FaresAbbad",
+  "reciter_ar": "فارس عباد",
+  "seconds": 20.9,
   "director_ai": true,
-  "scene": "misty forest sunlight",
-  "director_note": "The sunlight breaking through the misty forest creates a serene and divine atmosphere that complements the themes of remembrance and Allah's presence.",
-  "look": "moody",
+  "scene": "milky way sky",
+  "director_note": "The vast, starry night sky over mountains perfectly reflects the majesty and oneness of Allah described in the verses.",
+  "look": "cool",
   "review": {
    "ok": true,
    "problem": "",
-   "summary": "A calm, misty forest with sunlight filtering through trees."
+   "summary": "A beautiful starry night sky over dark mountains."
   },
-  "pexels_id": "pb-382584",
-  "pexels_page": "https://pixabay.com/videos/id-382584/",
+  "pexels_id": "pb-264490",
+  "pexels_page": "https://pixabay.com/videos/id-264490/",
   "source": "Pixabay",
-  "caption": "فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ ﴿١٥٢﴾ يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ ﴿١٥٣﴾\n\n[سُورَةُ البَقَرَةِ - الآيات ١٥٢-١٥٣]\n\n🎙 بصوت القارئ ناصر القطامي\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_البقرة #ناصر_القطامي #Quran",
-  "cover_ms": 2500,
-  "video_url": "https://media.zernio.com/temp/1798560715019_f7d3e4657ac013fb_quran_547fac80ec.mp4",
-  "made_at": "2026-12-29T16:11:56+00:00",
+  "caption": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ هُوَ ٱللَّهُ أَحَدٌ ﴿١﴾ ٱللَّهُ ٱلصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ ﴿٤﴾\n\n[سُورَةُ الإِخۡلَاصِ - الآيات ١-٤]\n\n🎙 بصوت القارئ فارس عباد\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_الإخلاص #فارس_عباد #Quran",
+  "cover_ms": 8120,
+  "video_url": "https://media.zernio.com/temp/1798603930245_bca6a7e65f5b6d1a_quran_7b7fbba591.mp4",
+  "made_at": "2026-12-30T04:12:12+00:00",
   "status": "pending",
-  "tg_message_id": 86
+  "tg_message_id": 88
  },
  "history": [
   {
@@ -603,8 +603,39 @@
    "made_at": "2026-12-29T04:14:08+00:00",
    "status": "expired",
    "tg_message_id": 84
+  },
+  {
+   "id": "547fac80ec",
+   "passage": "2:152-153",
+   "ref": "2:152-153",
+   "theme": "Remember Me, I will remember you",
+   "title_ar": "سُورَةُ البَقَرَةِ",
+   "title_en": "Surah Al-Baqara",
+   "subtitle": "Surah Al-Baqara · 2:152-153",
+   "reciter": "Nasser Al-Qatami",
+   "reciter_tag": "NasserAlQatami",
+   "reciter_ar": "ناصر القطامي",
+   "seconds": 21.4,
+   "director_ai": true,
+   "scene": "misty forest sunlight",
+   "director_note": "The sunlight breaking through the misty forest creates a serene and divine atmosphere that complements the themes of remembrance and Allah's presence.",
+   "look": "moody",
+   "review": {
+    "ok": true,
+    "problem": "",
+    "summary": "A calm, misty forest with sunlight filtering through trees."
+   },
+   "pexels_id": "pb-382584",
+   "pexels_page": "https://pixabay.com/videos/id-382584/",
+   "source": "Pixabay",
+   "caption": "فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ ﴿١٥٢﴾ يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ ﴿١٥٣﴾\n\n[سُورَةُ البَقَرَةِ - الآيات ١٥٢-١٥٣]\n\n🎙 بصوت القارئ ناصر القطامي\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_البقرة #ناصر_القطامي #Quran",
+   "cover_ms": 2500,
+   "video_url": "https://media.zernio.com/temp/1798560715019_f7d3e4657ac013fb_quran_547fac80ec.mp4",
+   "made_at": "2026-12-29T16:11:56+00:00",
+   "status": "expired",
+   "tg_message_id": 86
   }
  ],
  "tg_offset": 952987140,
- "last_slot": "2026-12-29T16:05:00+00:00"
+ "last_slot": "2026-12-30T04:05:00+00:00"
 }
