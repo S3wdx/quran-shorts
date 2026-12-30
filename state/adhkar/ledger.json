@@ -253,7 +253,7 @@
    "closed": "2026-12-29T20:40:44+04:00"
   },
   "2026-12-30-morning": {
-   "status": "scheduled",
+   "status": "published",
    "at": "2026-12-30T06:11:00+04:00",
    "end": "2026-12-30T07:00:00+04:00",
    "entry": "ikhlas",
@@ -261,7 +261,10 @@
    "design": "arch-m2",
    "tries": 1,
    "retries": 0,
-   "post_id": "6b3411ce808ac57571bee663"
+   "post_id": "6b3411ce808ac57571bee663",
+   "url": "https://www.instagram.com/stories/971quran/4063246093323314356",
+   "why": "",
+   "closed": "2026-12-30T06:20:50+04:00"
   },
   "2026-12-30-evening": {
    "status": "scheduled",
