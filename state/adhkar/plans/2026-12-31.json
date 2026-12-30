@@ -1,0 +1,70 @@
+{
+ "date": "2026-12-31",
+ "weekday": "Thursday",
+ "hijri": "22 Rajab 1448",
+ "city": "Dubai",
+ "prayer_times": {
+  "fajr": "05:41",
+  "sunrise": "07:00",
+  "dhuhr": "12:25",
+  "asr": "15:21",
+  "maghrib": "17:44",
+  "isha": "19:02"
+ },
+ "prayer_source": "official UAE table",
+ "planner": "AI plan checked by code",
+ "stories": [
+  {
+   "id": "morning",
+   "time": "06:11",
+   "reason": "Usual morning time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-31T05:41:00+04:00",
+    "2026-12-31T07:00:00+04:00"
+   ],
+   "at": "2026-12-31T06:11:00+04:00",
+   "title": "أَذْكَارُ الصَّبَاحِ",
+   "label": "",
+   "entry": "bismillah_la_yadurr",
+   "scene": "mount",
+   "colours": "m1",
+   "seed": 256893
+  },
+  {
+   "id": "evening",
+   "time": "15:51",
+   "reason": "Usual evening time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-31T15:21:00+04:00",
+    "2026-12-31T17:44:00+04:00"
+   ],
+   "at": "2026-12-31T15:51:00+04:00",
+   "title": "أَذْكَارُ الْمَسَاءِ",
+   "label": "",
+   "entry": "evening_amsayna_mulk",
+   "scene": "palms",
+   "colours": "e3",
+   "seed": 500425
+  },
+  {
+   "id": "sleep",
+   "time": "20:32",
+   "reason": "Usual sleep time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2026-12-31T19:02:00+04:00",
+    "2027-01-01T00:00:00+04:00"
+   ],
+   "at": "2026-12-31T20:32:00+04:00",
+   "title": "أَذْكَارُ النَّوْمِ",
+   "label": "",
+   "entry": "sleep_atamana",
+   "scene": "pattern",
+   "colours": "n1",
+   "seed": 577355
+  }
+ ],
+ "skipped": []
+}
