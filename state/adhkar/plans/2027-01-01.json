@@ -1,0 +1,104 @@
+{
+ "date": "2027-01-01",
+ "weekday": "Friday",
+ "hijri": "23 Rajab 1448",
+ "city": "Dubai",
+ "prayer_times": {
+  "fajr": "05:42",
+  "sunrise": "07:00",
+  "dhuhr": "12:25",
+  "asr": "15:22",
+  "maghrib": "17:44",
+  "isha": "19:03"
+ },
+ "prayer_source": "official UAE table",
+ "planner": "AI plan checked by code",
+ "stories": [
+  {
+   "id": "morning",
+   "time": "06:12",
+   "reason": "Usual morning time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2027-01-01T05:42:00+04:00",
+    "2027-01-01T07:00:00+04:00"
+   ],
+   "at": "2027-01-01T06:12:00+04:00",
+   "title": "أَذْكَارُ الصَّبَاحِ",
+   "label": "",
+   "entry": "afiyah",
+   "scene": "sea",
+   "colours": "m3",
+   "seed": 464812
+  },
+  {
+   "id": "friday_kahf",
+   "time": "08:00",
+   "reason": "Usual Friday Kahf reminder.",
+   "chosen_by": "AI",
+   "limits": [
+    "2027-01-01T07:00:00+04:00",
+    "2027-01-01T11:25:00+04:00"
+   ],
+   "at": "2027-01-01T08:00:00+04:00",
+   "title": "سُورَةُ الْكَهْفِ",
+   "label": "تذكير يوم الجمعة",
+   "entry": "clip_18_1_3_AlHusary",
+   "scene": "mosque",
+   "colours": "f2",
+   "seed": 65573
+  },
+  {
+   "id": "friday_salawat",
+   "time": "10:00",
+   "reason": "Usual Friday Salawat reminder.",
+   "chosen_by": "AI",
+   "limits": [
+    "2027-01-01T07:00:00+04:00",
+    "2027-01-01T11:25:00+04:00"
+   ],
+   "at": "2027-01-01T10:00:00+04:00",
+   "title": "الصَّلَاةُ عَلَى النَّبِيِّ ﷺ",
+   "label": "تذكير يوم الجمعة",
+   "entry": "salawat_ten",
+   "scene": "arch",
+   "colours": "f1",
+   "seed": 507278
+  },
+  {
+   "id": "evening",
+   "time": "15:52",
+   "reason": "Usual evening time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2027-01-01T15:22:00+04:00",
+    "2027-01-01T17:44:00+04:00"
+   ],
+   "at": "2027-01-01T15:52:00+04:00",
+   "title": "أَذْكَارُ الْمَسَاءِ",
+   "label": "",
+   "entry": "afiyah",
+   "scene": "mount",
+   "colours": "e3",
+   "seed": 823123
+  },
+  {
+   "id": "sleep",
+   "time": "20:33",
+   "reason": "Usual bedtime reminder.",
+   "chosen_by": "AI",
+   "limits": [
+    "2027-01-01T19:03:00+04:00",
+    "2027-01-02T00:00:00+04:00"
+   ],
+   "at": "2027-01-01T20:33:00+04:00",
+   "title": "أَذْكَارُ النَّوْمِ",
+   "label": "",
+   "entry": "sleep_tasbih",
+   "scene": "clouds",
+   "colours": "n2",
+   "seed": 463615
+  }
+ ],
+ "skipped": []
+}
