@@ -1,5 +1,35 @@
 {
- "pending": null,
+ "pending": {
+  "id": "07f7a44ed6",
+  "passage": "89:27-30",
+  "ref": "89:27-30",
+  "theme": "O reassured soul",
+  "title_ar": "سُورَةُ الفَجۡرِ",
+  "title_en": "Surah Al-Fajr",
+  "subtitle": "Surah Al-Fajr · 89:27-30",
+  "reciter": "Muhammad Jibreel",
+  "reciter_tag": "MuhammadJibreel",
+  "reciter_ar": "محمد جبريل",
+  "seconds": 22.4,
+  "director_ai": true,
+  "scene": "ethereal clouds light",
+  "director_note": "The ethereal, golden sunrise clouds create a heavenly and peaceful atmosphere that perfectly matches the theme of a soul returning to its Lord and entering Paradise.",
+  "look": "golden",
+  "review": {
+   "ok": true,
+   "problem": "",
+   "summary": "Ethereal clouds at dusk/dawn providing a calm background for the white text."
+  },
+  "pexels_id": "pb-326204",
+  "pexels_page": "https://pixabay.com/videos/id-326204/",
+  "source": "Pixabay",
+  "caption": "يَٰٓأَيَّتُهَا ٱلنَّفْسُ ٱلْمُطْمَئِنَّةُ ﴿٢٧﴾ ٱرْجِعِىٓ إِلَىٰ رَبِّكِ رَاضِيَةًۭ مَّرْضِيَّةًۭ ﴿٢٨﴾ فَٱدْخُلِى فِى عِبَٰدِى ﴿٢٩﴾ وَٱدْخُلِى جَنَّتِى ﴿٣٠﴾\n\n[سُورَةُ الفَجۡرِ - الآيات ٢٧-٣٠]\n\n🎙 بصوت القارئ محمد جبريل\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_الفجر #محمد_جبريل #Quran",
+  "cover_ms": 2500,
+  "video_url": "https://media.zernio.com/temp/1798690378248_17a1e300095f2188_quran_07f7a44ed6.mp4",
+  "made_at": "2026-12-31T04:12:59+00:00",
+  "status": "pending",
+  "tg_message_id": 94
+ },
  "history": [
   {
    "id": "6b292c5ab3",
@@ -670,5 +700,5 @@
   }
  ],
  "tg_offset": 952987141,
- "last_slot": "2026-12-30T16:05:00+00:00"
+ "last_slot": "2026-12-31T04:05:00+00:00"
 }
