@@ -309,7 +309,7 @@
    "closed": "2026-12-30T20:36:43+04:00"
   },
   "2026-12-31-morning": {
-   "status": "scheduled",
+   "status": "published",
    "at": "2026-12-31T06:11:00+04:00",
    "end": "2026-12-31T07:00:00+04:00",
    "entry": "bismillah_la_yadurr",
@@ -317,7 +317,10 @@
    "design": "mount-m1",
    "tries": 1,
    "retries": 0,
-   "post_id": "6b3562ffcf0fe0cf4342f886"
+   "post_id": "6b3562ffcf0fe0cf4342f886",
+   "url": "https://www.instagram.com/stories/971quran/4063970979951987925",
+   "why": "",
+   "closed": "2026-12-31T06:20:41+04:00"
   },
   "2026-12-31-evening": {
    "status": "scheduled",
