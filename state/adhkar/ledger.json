@@ -419,6 +419,39 @@
    "url": "https://www.instagram.com/stories/971quran/4065129549722394393",
    "why": "",
    "closed": "2027-01-01T20:40:36+04:00"
+  },
+  "2027-01-02-morning": {
+   "status": "scheduled",
+   "at": "2027-01-02T06:12:00+04:00",
+   "end": "2027-01-02T07:01:00+04:00",
+   "entry": "subhan_100",
+   "scene": "mosque",
+   "design": "mosque-m1",
+   "tries": 1,
+   "retries": 0,
+   "post_id": "6b3805fae334a1afe04c7f02"
+  },
+  "2027-01-02-evening": {
+   "status": "scheduled",
+   "at": "2027-01-02T15:53:00+04:00",
+   "end": "2027-01-02T17:45:00+04:00",
+   "entry": "evening_bika",
+   "scene": "arch",
+   "design": "arch-e3",
+   "tries": 1,
+   "retries": 0,
+   "post_id": "6b3805fe74243f5a18687b84"
+  },
+  "2027-01-02-sleep": {
+   "status": "scheduled",
+   "at": "2027-01-02T20:34:00+04:00",
+   "end": "2027-01-03T00:00:00+04:00",
+   "entry": "ayat_kursi",
+   "scene": "palms",
+   "design": "palms-n1",
+   "tries": 1,
+   "retries": 0,
+   "post_id": "6b38061c94c5ed87f5355977"
   }
  },
  "told": {}

@@ -1,0 +1,70 @@
+{
+ "date": "2027-01-02",
+ "weekday": "Saturday",
+ "hijri": "24 Rajab 1448",
+ "city": "Dubai",
+ "prayer_times": {
+  "fajr": "05:42",
+  "sunrise": "07:01",
+  "dhuhr": "12:26",
+  "asr": "15:23",
+  "maghrib": "17:45",
+  "isha": "19:04"
+ },
+ "prayer_source": "official UAE table",
+ "planner": "AI plan checked by code",
+ "stories": [
+  {
+   "id": "morning",
+   "time": "06:12",
+   "reason": "Following usual time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2027-01-02T05:42:00+04:00",
+    "2027-01-02T07:01:00+04:00"
+   ],
+   "at": "2027-01-02T06:12:00+04:00",
+   "title": "أَذْكَارُ الصَّبَاحِ",
+   "label": "",
+   "entry": "subhan_100",
+   "scene": "mosque",
+   "colours": "m1",
+   "seed": 418783
+  },
+  {
+   "id": "evening",
+   "time": "15:53",
+   "reason": "Following usual time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2027-01-02T15:23:00+04:00",
+    "2027-01-02T17:45:00+04:00"
+   ],
+   "at": "2027-01-02T15:53:00+04:00",
+   "title": "أَذْكَارُ الْمَسَاءِ",
+   "label": "",
+   "entry": "evening_bika",
+   "scene": "arch",
+   "colours": "e3",
+   "seed": 256841
+  },
+  {
+   "id": "sleep",
+   "time": "20:34",
+   "reason": "Following usual time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2027-01-02T19:04:00+04:00",
+    "2027-01-03T00:00:00+04:00"
+   ],
+   "at": "2027-01-02T20:34:00+04:00",
+   "title": "أَذْكَارُ النَّوْمِ",
+   "label": "",
+   "entry": "ayat_kursi",
+   "scene": "palms",
+   "colours": "n1",
+   "seed": 270715
+  }
+ ],
+ "skipped": []
+}
