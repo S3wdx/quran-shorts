@@ -365,7 +365,7 @@
    "closed": "2027-01-01T06:20:52+04:00"
   },
   "2027-01-01-friday_kahf": {
-   "status": "scheduled",
+   "status": "published",
    "at": "2027-01-01T08:00:00+04:00",
    "end": "2027-01-01T11:25:00+04:00",
    "entry": "clip_18_1_3_AlHusary",
@@ -373,7 +373,10 @@
    "design": "mosque-f2",
    "tries": 1,
    "retries": 0,
-   "post_id": "6b36b4d8c25810ea4e0c6f35"
+   "post_id": "6b36b4d8c25810ea4e0c6f35",
+   "url": "https://www.instagram.com/stories/971quran/4064750976295590480",
+   "why": "",
+   "closed": "2027-01-01T08:13:24+04:00"
   },
   "2027-01-01-friday_salawat": {
    "status": "scheduled",
