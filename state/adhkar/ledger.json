@@ -435,7 +435,7 @@
    "closed": "2027-01-02T06:20:32+04:00"
   },
   "2027-01-02-evening": {
-   "status": "scheduled",
+   "status": "published",
    "at": "2027-01-02T15:53:00+04:00",
    "end": "2027-01-02T17:45:00+04:00",
    "entry": "evening_bika",
@@ -443,7 +443,10 @@
    "design": "arch-e3",
    "tries": 1,
    "retries": 0,
-   "post_id": "6b3805fe74243f5a18687b84"
+   "post_id": "6b3805fe74243f5a18687b84",
+   "url": "https://www.instagram.com/stories/971quran/4065713436474022645",
+   "why": "",
+   "closed": "2027-01-02T16:01:02+04:00"
   },
   "2027-01-02-sleep": {
    "status": "scheduled",
