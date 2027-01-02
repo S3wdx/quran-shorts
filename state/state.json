@@ -1,34 +1,34 @@
 {
  "pending": {
-  "id": "b7d2aca5ce",
-  "passage": "7:23-23",
-  "ref": "7:23",
-  "theme": "The prayer of Adam",
-  "title_ar": "سُورَةُ الأَعۡرَافِ",
-  "title_en": "Surah Al-A'raaf",
-  "subtitle": "Surah Al-A'raaf · 7:23",
-  "reciter": "Abu Bakr Al-Shatri",
-  "reciter_tag": "AlShatri",
-  "reciter_ar": "أبو بكر الشاطري",
-  "seconds": 17.8,
-  "director_ai": true,
-  "scene": "sunbeams through clouds",
-  "director_note": "The ethereal, soft clouds at sunrise create a peaceful and spiritual atmosphere that perfectly complements a prayer for mercy.",
-  "look": "cool",
+  "id": "96610508f2",
+  "passage": "114:1-6",
+  "ref": "114:1-6",
+  "theme": "Mankind",
+  "title_ar": "سُورَةُ النَّاسِ",
+  "title_en": "Surah An-Naas",
+  "subtitle": "Surah An-Naas · 114:1-6",
+  "reciter": "Mohamed Siddiq Al-Minshawi",
+  "reciter_tag": "Minshawi",
+  "reciter_ar": "محمد صديق المنشاوي",
+  "seconds": 36.8,
+  "director_ai": false,
+  "scene": "calm lake",
+  "director_note": "",
+  "look": "moody",
   "review": {
-   "ok": true,
+   "ok": null,
    "problem": "",
-   "summary": "Calm footage of clouds and sunbeams."
+   "summary": ""
   },
-  "pexels_id": "pb-142695",
-  "pexels_page": "https://pixabay.com/videos/id-142695/",
+  "pexels_id": "pb-275838",
+  "pexels_page": "https://pixabay.com/videos/id-275838/",
   "source": "Pixabay",
-  "caption": "قَالَا رَبَّنَا ظَلَمْنَآ أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ ٱلْخَٰسِرِينَ ﴿٢٣﴾\n\n[سُورَةُ الأَعۡرَافِ - الآية ٢٣]\n\n🎙 بصوت القارئ أبو بكر الشاطري\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_الأعراف #أبو_بكر_الشاطري #Quran",
-  "cover_ms": 2500,
-  "video_url": "https://media.zernio.com/temp/1798863163750_143f63542efb3f82_quran_b7d2aca5ce.mp4",
-  "made_at": "2027-01-02T04:12:45+00:00",
+  "caption": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ ﴿١﴾ مَلِكِ ٱلنَّاسِ ﴿٢﴾ إِلَٰهِ ٱلنَّاسِ ﴿٣﴾ مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ﴿٤﴾ ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ ﴿٥﴾ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ ﴿٦﴾\n\n[سُورَةُ النَّاسِ - الآيات ١-٦]\n\n🎙 بصوت القارئ محمد صديق المنشاوي\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_الناس #محمد_صديق_المنشاوي #Quran",
+  "cover_ms": 7713,
+  "video_url": "https://media.zernio.com/temp/1798906435888_3285851c5f2995c9_quran_96610508f2.mp4",
+  "made_at": "2027-01-02T16:13:57+00:00",
   "status": "pending",
-  "tg_message_id": 102
+  "tg_message_id": 104
  },
  "history": [
   {
@@ -821,8 +821,39 @@
    "made_at": "2027-01-01T16:13:46+00:00",
    "status": "expired",
    "tg_message_id": 100
+  },
+  {
+   "id": "b7d2aca5ce",
+   "passage": "7:23-23",
+   "ref": "7:23",
+   "theme": "The prayer of Adam",
+   "title_ar": "سُورَةُ الأَعۡرَافِ",
+   "title_en": "Surah Al-A'raaf",
+   "subtitle": "Surah Al-A'raaf · 7:23",
+   "reciter": "Abu Bakr Al-Shatri",
+   "reciter_tag": "AlShatri",
+   "reciter_ar": "أبو بكر الشاطري",
+   "seconds": 17.8,
+   "director_ai": true,
+   "scene": "sunbeams through clouds",
+   "director_note": "The ethereal, soft clouds at sunrise create a peaceful and spiritual atmosphere that perfectly complements a prayer for mercy.",
+   "look": "cool",
+   "review": {
+    "ok": true,
+    "problem": "",
+    "summary": "Calm footage of clouds and sunbeams."
+   },
+   "pexels_id": "pb-142695",
+   "pexels_page": "https://pixabay.com/videos/id-142695/",
+   "source": "Pixabay",
+   "caption": "قَالَا رَبَّنَا ظَلَمْنَآ أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ ٱلْخَٰسِرِينَ ﴿٢٣﴾\n\n[سُورَةُ الأَعۡرَافِ - الآية ٢٣]\n\n🎙 بصوت القارئ أبو بكر الشاطري\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_الأعراف #أبو_بكر_الشاطري #Quran",
+   "cover_ms": 2500,
+   "video_url": "https://media.zernio.com/temp/1798863163750_143f63542efb3f82_quran_b7d2aca5ce.mp4",
+   "made_at": "2027-01-02T04:12:45+00:00",
+   "status": "expired",
+   "tg_message_id": 102
   }
  ],
  "tg_offset": 952987141,
- "last_slot": "2027-01-02T04:05:00+00:00"
+ "last_slot": "2027-01-02T16:05:00+00:00"
 }
