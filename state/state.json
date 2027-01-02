@@ -1,34 +1,34 @@
 {
  "pending": {
-  "id": "1eefe49385",
-  "passage": "93:1-11",
-  "ref": "93:1-11",
-  "theme": "The Morning Light",
-  "title_ar": "سُورَةُ الضُّحَىٰ",
-  "title_en": "Surah Ad-Dhuhaa",
-  "subtitle": "Surah Ad-Dhuhaa · 93:1-11",
-  "reciter": "Ahmed Al-Ajmi",
-  "reciter_tag": "AhmedAlAjmi",
-  "reciter_ar": "أحمد بن علي العجمي",
-  "seconds": 55.2,
+  "id": "b7d2aca5ce",
+  "passage": "7:23-23",
+  "ref": "7:23",
+  "theme": "The prayer of Adam",
+  "title_ar": "سُورَةُ الأَعۡرَافِ",
+  "title_en": "Surah Al-A'raaf",
+  "subtitle": "Surah Al-A'raaf · 7:23",
+  "reciter": "Abu Bakr Al-Shatri",
+  "reciter_tag": "AlShatri",
+  "reciter_ar": "أبو بكر الشاطري",
+  "seconds": 17.8,
   "director_ai": true,
-  "scene": "golden sunrise sky",
-  "director_note": "The calm, golden sunrise over the sea perfectly captures the theme of 'morning brightness' and provides a serene, uncluttered background for the text.",
-  "look": "soft",
+  "scene": "sunbeams through clouds",
+  "director_note": "The ethereal, soft clouds at sunrise create a peaceful and spiritual atmosphere that perfectly complements a prayer for mercy.",
+  "look": "cool",
   "review": {
    "ok": true,
    "problem": "",
-   "summary": "A calm, golden-toned background resembling a sunrise or sunset sky."
+   "summary": "Calm footage of clouds and sunbeams."
   },
-  "pexels_id": "pb-12689",
-  "pexels_page": "https://pixabay.com/videos/id-12689/",
+  "pexels_id": "pb-142695",
+  "pexels_page": "https://pixabay.com/videos/id-142695/",
   "source": "Pixabay",
-  "caption": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ وَٱلضُّحَىٰ ﴿١﴾ وَٱلَّيْلِ إِذَا سَجَىٰ ﴿٢﴾ مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ ﴿٣﴾ وَلَلْءَاخِرَةُ خَيْرٌۭ لَّكَ مِنَ ٱلْأُولَىٰ ﴿٤﴾ وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ ﴿٥﴾ أَلَمْ يَجِدْكَ يَتِيمًۭا فَـَٔاوَىٰ ﴿٦﴾ وَوَجَدَكَ ضَآلًّۭا فَهَدَىٰ ﴿٧﴾ وَوَجَدَكَ عَآئِلًۭا فَأَغْنَىٰ ﴿٨﴾ فَأَمَّا ٱلْيَتِيمَ فَلَا تَقْهَرْ ﴿٩﴾ وَأَمَّا ٱلسَّآئِلَ فَلَا تَنْهَرْ ﴿١٠﴾ وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ ﴿١١﴾\n\n[سُورَةُ الضُّحَىٰ - الآيات ١-١١]\n\n🎙 بصوت القارئ أحمد بن علي العجمي\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_الضحى #أحمد_بن_علي_العجمي #Quran",
-  "cover_ms": 5129,
-  "video_url": "https://media.zernio.com/temp/1798820024776_9fe48bf824649305_quran_1eefe49385.mp4",
-  "made_at": "2027-01-01T16:13:46+00:00",
+  "caption": "قَالَا رَبَّنَا ظَلَمْنَآ أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ ٱلْخَٰسِرِينَ ﴿٢٣﴾\n\n[سُورَةُ الأَعۡرَافِ - الآية ٢٣]\n\n🎙 بصوت القارئ أبو بكر الشاطري\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_الأعراف #أبو_بكر_الشاطري #Quran",
+  "cover_ms": 2500,
+  "video_url": "https://media.zernio.com/temp/1798863163750_143f63542efb3f82_quran_b7d2aca5ce.mp4",
+  "made_at": "2027-01-02T04:12:45+00:00",
   "status": "pending",
-  "tg_message_id": 100
+  "tg_message_id": 102
  },
  "history": [
   {
@@ -790,8 +790,39 @@
    "made_at": "2027-01-01T04:12:59+00:00",
    "status": "expired",
    "tg_message_id": 98
+  },
+  {
+   "id": "1eefe49385",
+   "passage": "93:1-11",
+   "ref": "93:1-11",
+   "theme": "The Morning Light",
+   "title_ar": "سُورَةُ الضُّحَىٰ",
+   "title_en": "Surah Ad-Dhuhaa",
+   "subtitle": "Surah Ad-Dhuhaa · 93:1-11",
+   "reciter": "Ahmed Al-Ajmi",
+   "reciter_tag": "AhmedAlAjmi",
+   "reciter_ar": "أحمد بن علي العجمي",
+   "seconds": 55.2,
+   "director_ai": true,
+   "scene": "golden sunrise sky",
+   "director_note": "The calm, golden sunrise over the sea perfectly captures the theme of 'morning brightness' and provides a serene, uncluttered background for the text.",
+   "look": "soft",
+   "review": {
+    "ok": true,
+    "problem": "",
+    "summary": "A calm, golden-toned background resembling a sunrise or sunset sky."
+   },
+   "pexels_id": "pb-12689",
+   "pexels_page": "https://pixabay.com/videos/id-12689/",
+   "source": "Pixabay",
+   "caption": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ وَٱلضُّحَىٰ ﴿١﴾ وَٱلَّيْلِ إِذَا سَجَىٰ ﴿٢﴾ مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ ﴿٣﴾ وَلَلْءَاخِرَةُ خَيْرٌۭ لَّكَ مِنَ ٱلْأُولَىٰ ﴿٤﴾ وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ ﴿٥﴾ أَلَمْ يَجِدْكَ يَتِيمًۭا فَـَٔاوَىٰ ﴿٦﴾ وَوَجَدَكَ ضَآلًّۭا فَهَدَىٰ ﴿٧﴾ وَوَجَدَكَ عَآئِلًۭا فَأَغْنَىٰ ﴿٨﴾ فَأَمَّا ٱلْيَتِيمَ فَلَا تَقْهَرْ ﴿٩﴾ وَأَمَّا ٱلسَّآئِلَ فَلَا تَنْهَرْ ﴿١٠﴾ وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ ﴿١١﴾\n\n[سُورَةُ الضُّحَىٰ - الآيات ١-١١]\n\n🎙 بصوت القارئ أحمد بن علي العجمي\n\n#القرآن_الكريم #قرآن #تلاوة #تلاوة_خاشعة #راحة_نفسية #اسلام #سورة_الضحى #أحمد_بن_علي_العجمي #Quran",
+   "cover_ms": 5129,
+   "video_url": "https://media.zernio.com/temp/1798820024776_9fe48bf824649305_quran_1eefe49385.mp4",
+   "made_at": "2027-01-01T16:13:46+00:00",
+   "status": "expired",
+   "tg_message_id": 100
   }
  ],
  "tg_offset": 952987141,
- "last_slot": "2027-01-01T16:05:00+00:00"
+ "last_slot": "2027-01-02T04:05:00+00:00"
 }
