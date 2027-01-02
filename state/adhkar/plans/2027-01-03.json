@@ -1,0 +1,87 @@
+{
+ "date": "2027-01-03",
+ "weekday": "Sunday",
+ "hijri": "25 Rajab 1448",
+ "city": "Dubai",
+ "prayer_times": {
+  "fajr": "05:42",
+  "sunrise": "07:01",
+  "dhuhr": "12:26",
+  "asr": "15:23",
+  "maghrib": "17:46",
+  "isha": "19:04"
+ },
+ "prayer_source": "official UAE table",
+ "planner": "AI plan checked by code",
+ "stories": [
+  {
+   "id": "morning",
+   "time": "06:12",
+   "reason": "Following usual morning time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2027-01-03T05:42:00+04:00",
+    "2027-01-03T07:01:00+04:00"
+   ],
+   "at": "2027-01-03T06:12:00+04:00",
+   "title": "أَذْكَارُ الصَّبَاحِ",
+   "label": "",
+   "entry": "morning_bika",
+   "scene": "pattern",
+   "colours": "m4",
+   "seed": 554446
+  },
+  {
+   "id": "evening",
+   "time": "15:53",
+   "reason": "Following usual evening time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2027-01-03T15:23:00+04:00",
+    "2027-01-03T17:46:00+04:00"
+   ],
+   "at": "2027-01-03T15:53:00+04:00",
+   "title": "أَذْكَارُ الْمَسَاءِ",
+   "label": "",
+   "entry": "falaq",
+   "scene": "sea",
+   "colours": "e3",
+   "seed": 607764
+  },
+  {
+   "id": "fast_monday",
+   "time": "18:16",
+   "reason": "Following usual time for Monday fasting reminder.",
+   "chosen_by": "AI",
+   "limits": [
+    "2027-01-03T17:46:00+04:00",
+    "2027-01-03T19:34:00+04:00"
+   ],
+   "at": "2027-01-03T18:16:00+04:00",
+   "title": "صِيَامُ الِاثْنَيْنِ",
+   "label": "غدًا الاثنين",
+   "entry": "fast_mon_thu",
+   "scene": "dunes",
+   "colours": "e1",
+   "seed": 437084
+  },
+  {
+   "id": "sleep",
+   "time": "20:34",
+   "reason": "Following usual sleep time.",
+   "chosen_by": "AI",
+   "limits": [
+    "2027-01-03T19:04:00+04:00",
+    "2027-01-04T00:00:00+04:00"
+   ],
+   "at": "2027-01-03T20:34:00+04:00",
+   "title": "أَذْكَارُ النَّوْمِ",
+   "label": "",
+   "entry": "sleep_wadatu",
+   "scene": "mosque",
+   "colours": "n2",
+   "seed": 807662
+  }
+ ],
+ "skipped": []
+}
